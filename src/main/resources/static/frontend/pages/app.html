@@ -1,0 +1,3509 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>NovaPay — Banking Platform</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400;500&display=swap"
+          rel="stylesheet">
+    <style>
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        :root {
+            --bg: #f2f5fb;
+            --bg-2: #e8edf7;
+            --surface: #ffffff;
+            --surface-2: #f7f9fd;
+            --surface-3: #eef1f8;
+
+            --border: rgba(0, 0, 0, 0.07);
+            --border-mid: rgba(0, 0, 0, 0.12);
+            --border-str: rgba(0, 0, 0, 0.18);
+
+            --text: #0d1420;
+            --text-2: #556070;
+            --text-3: #99a4b4;
+
+            --blue: #4473f5;
+            --blue-dk: #3059cc;
+            --blue-soft: rgba(68, 115, 245, 0.10);
+            --blue-soft2: rgba(68, 115, 245, 0.06);
+
+            --green: #17b978;
+            --green-soft: rgba(23, 185, 120, 0.10);
+            --red: #ef4a5b;
+            --red-soft: rgba(239, 74, 91, 0.10);
+            --amber: #f0972a;
+            --amber-soft: rgba(240, 151, 42, 0.10);
+            --purple: #7c5af5;
+            --purple-soft: rgba(124, 90, 245, 0.10);
+
+            --nav-w: 230px;
+
+            --sh-xs: 0 1px 3px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --sh-sm: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.05);
+            --sh-md: 0 6px 24px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.04);
+            --sh-lg: 0 16px 48px rgba(0, 0, 0, 0.10), 0 4px 16px rgba(0, 0, 0, 0.05);
+            --sh-xl: 0 32px 80px rgba(0, 0, 0, 0.13), 0 8px 24px rgba(0, 0, 0, 0.06);
+
+            --r: 16px;
+            --r-sm: 10px;
+            --r-xs: 8px;
+            --r-pill: 999px;
+        }
+
+        html, body {
+            min-height: 100%;
+            height: 100%
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle, rgba(0, 0, 0, 0.045) 1px, transparent 1px);
+            background-size: 24px 24px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+
+        .page {
+            display: none
+        }
+
+        .page.active {
+            display: block
+        }
+
+
+        #page-home {
+            min-height: 100vh;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        #page-home::before {
+            content: '';
+            position: absolute;
+            width: 700px;
+            height: 700px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(68, 115, 245, 0.09) 0%, transparent 70%);
+            top: -200px;
+            right: -200px;
+            pointer-events: none;
+        }
+
+        #page-home::after {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(23, 185, 120, 0.07) 0%, transparent 70%);
+            bottom: -100px;
+            left: -100px;
+            pointer-events: none;
+        }
+
+
+        .land-nav {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px 60px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(12px);
+        }
+
+        .land-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: var(--text);
+            letter-spacing: -0.02em;
+        }
+
+        .land-logo .logo-mark {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--blue), #6a9bff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 800;
+            box-shadow: 0 4px 14px rgba(68, 115, 245, 0.35);
+        }
+
+        .land-nav-links {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .land-nav-links a {
+            padding: 8px 16px;
+            border-radius: var(--r-xs);
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-2);
+            text-decoration: none;
+            transition: color 150ms, background 150ms;
+            cursor: pointer;
+        }
+
+        .land-nav-links a:hover {
+            color: var(--text);
+            background: var(--surface-3)
+        }
+
+        .land-nav-links .btn-nav {
+            color: #fff;
+            background: var(--blue);
+            box-shadow: 0 2px 10px rgba(68, 115, 245, 0.3);
+        }
+
+        .land-nav-links .btn-nav:hover {
+            background: var(--blue-dk)
+        }
+
+
+        .hero {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 100px 60px 80px;
+            display: grid;
+            grid-template-columns:1fr 1fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--blue-soft);
+            border: 1px solid rgba(68, 115, 245, 0.2);
+            border-radius: var(--r-pill);
+            padding: 5px 14px;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 20px;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--blue);
+            animation: blink 1.8s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% {
+                opacity: 1
+            }
+            50% {
+                opacity: 0.3
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2.4rem, 4vw, 3.6rem);
+            font-weight: 400;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            color: var(--text);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 em {
+            font-style: italic;
+            background: linear-gradient(120deg, var(--blue), #8ab4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: var(--text-2);
+            line-height: 1.7;
+            margin-bottom: 36px;
+            max-width: 440px;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-hero-primary {
+            padding: 13px 28px;
+            border-radius: var(--r-xs);
+            border: none;
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: #fff;
+            background: var(--blue);
+            box-shadow: 0 4px 18px rgba(68, 115, 245, 0.35);
+            transition: all 140ms ease;
+        }
+
+        .btn-hero-primary:hover {
+            background: var(--blue-dk);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 24px rgba(68, 115, 245, 0.42)
+        }
+
+        .btn-hero-secondary {
+            padding: 13px 28px;
+            border-radius: var(--r-xs);
+            cursor: pointer;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            background: var(--surface);
+            border: 1.5px solid var(--border-mid);
+            box-shadow: var(--sh-xs);
+            transition: all 140ms ease;
+        }
+
+        .btn-hero-secondary:hover {
+            border-color: var(--border-str);
+            transform: translateY(-1px);
+            box-shadow: var(--sh-sm)
+        }
+
+
+        .hero-visual {
+            position: relative;
+        }
+
+        .hero-card {
+            background: #fff;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            box-shadow: var(--sh-xl);
+            padding: 28px;
+            overflow: hidden;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0)
+            }
+            50% {
+                transform: translateY(-8px)
+            }
+        }
+
+        .hero-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px
+        }
+
+        .hero-card-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-3)
+        }
+
+        .hero-chip {
+            width: 46px;
+            height: 32px;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #e8c96a, #c9a03d);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 9px;
+            color: rgba(0, 0, 0, 0.4);
+            font-weight: 600;
+            letter-spacing: 0.05em;
+        }
+
+        .hero-card-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.1rem;
+            letter-spacing: 0.15em;
+            color: var(--text);
+            margin-bottom: 20px;
+            font-weight: 400;
+        }
+
+        .hero-card-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end
+        }
+
+        .hero-card-name {
+            font-weight: 700;
+            font-size: 0.9rem;
+            color: var(--text)
+        }
+
+        .hero-card-exp {
+            font-size: 0.75rem;
+            color: var(--text-3)
+        }
+
+        .hero-stat-pills {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-pill {
+            flex: 1;
+            min-width: 0;
+            background: var(--surface-2);
+            border: 1px solid var(--border);
+            border-radius: var(--r-sm);
+            padding: 12px 14px;
+        }
+
+        .stat-pill-label {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-3);
+            margin-bottom: 4px
+        }
+
+        .stat-pill-value {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--text)
+        }
+
+        .stat-pill-value.up {
+            color: var(--green)
+        }
+
+        .stat-pill-value.down {
+            color: var(--red)
+        }
+
+
+        .features {
+            position: relative;
+            z-index: 1;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 80px 60px;
+        }
+
+        .section-label {
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--blue);
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(1.8rem, 3vw, 2.6rem);
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            margin-bottom: 48px;
+            max-width: 500px;
+            line-height: 1.2;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns:repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        .feature-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 28px;
+            box-shadow: var(--sh-sm);
+            transition: transform 200ms, box-shadow 200ms, border-color 200ms;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--sh-md);
+            border-color: var(--border-mid)
+        }
+
+        .feature-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+        }
+
+        .feature-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text)
+        }
+
+        .feature-card p {
+            font-size: 0.875rem;
+            color: var(--text-2);
+            line-height: 1.65
+        }
+
+
+        .stats-bar {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, var(--blue) 0%, #3059cc 100%);
+            padding: 48px 60px;
+            display: grid;
+            grid-template-columns:repeat(4, 1fr);
+            gap: 32px;
+            text-align: center;
+        }
+
+        .stats-bar-item .num {
+            font-family: 'Instrument Serif', serif;
+            font-size: 2.4rem;
+            font-weight: 400;
+            color: #fff;
+            letter-spacing: -0.03em;
+            margin-bottom: 6px;
+        }
+
+        .stats-bar-item .lbl {
+            font-size: 0.83rem;
+            color: rgba(255, 255, 255, 0.7);
+            font-weight: 500
+        }
+
+
+        .land-footer {
+            position: relative;
+            z-index: 1;
+            border-top: 1px solid var(--border);
+            padding: 32px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.83rem;
+            color: var(--text-3);
+        }
+
+
+        #page-login, #page-register {
+            min-height: 100vh;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            position: relative;
+        }
+
+        #page-login.active, #page-register.active {
+            display: flex;
+        }
+
+        #page-login::before, #page-register::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(68, 115, 245, 0.07) 0%, transparent 70%);
+            top: -200px;
+            right: -100px;
+            pointer-events: none;
+        }
+
+        .auth-card {
+            position: relative;
+            z-index: 1;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            box-shadow: var(--sh-xl);
+            width: 100%;
+            max-width: 440px;
+            padding: 40px;
+            border-top: 3px solid var(--blue);
+            animation: panel-in 360ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--text);
+            margin-bottom: 28px;
+        }
+
+        .auth-logo .logo-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--blue), #6a9bff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 800;
+        }
+
+        .auth-card h2 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.75rem;
+            font-weight: 400;
+            letter-spacing: -0.02em;
+            margin-bottom: 6px;
+        }
+
+        .auth-card .auth-sub {
+            font-size: 0.875rem;
+            color: var(--text-2);
+            margin-bottom: 28px
+        }
+
+        .auth-card .auth-link {
+            display: block;
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--text-2);
+        }
+
+        .auth-card .auth-link a {
+            color: var(--blue);
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .auth-card .auth-link a:hover {
+            text-decoration: underline
+        }
+
+
+        .app-shell {
+            display: none;
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        .app-shell.active {
+            display: flex
+        }
+
+
+        .app-nav {
+            width: var(--nav-w);
+            flex-shrink: 0;
+            background: #fff;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            z-index: 100;
+        }
+
+        .nav-logo {
+            padding: 22px 20px 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            color: var(--text);
+            letter-spacing: -0.02em;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo .logo-mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--blue), #6a9bff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.9rem;
+            font-weight: 800;
+            box-shadow: 0 3px 10px rgba(68, 115, 245, 0.3);
+        }
+
+        .nav-section-label {
+            padding: 16px 16px 6px;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--text-3);
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 1px 8px;
+            padding: 9px 12px;
+            border-radius: var(--r-xs);
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text-2);
+            transition: all 140ms ease;
+            text-decoration: none;
+        }
+
+        .nav-item:hover {
+            background: var(--surface-3);
+            color: var(--text)
+        }
+
+        .nav-item.active {
+            background: var(--blue-soft);
+            color: var(--blue);
+            font-weight: 600
+        }
+
+        .nav-item .nav-icon {
+            width: 18px;
+            text-align: center;
+            font-size: 0.95rem;
+            flex-shrink: 0
+        }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--blue-soft);
+            color: var(--blue);
+            border-radius: var(--r-pill);
+            padding: 1px 7px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .nav-footer {
+            margin-top: auto;
+            padding: 14px;
+            border-top: 1px solid var(--border);
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 8px;
+            border-radius: var(--r-xs);
+            cursor: pointer;
+            transition: background 140ms;
+        }
+
+        .nav-user:hover {
+            background: var(--surface-3)
+        }
+
+        .nav-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), #8ab4ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .nav-user-info {
+            flex: 1;
+            min-width: 0
+        }
+
+        .nav-user-name {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis
+        }
+
+        .nav-user-role {
+            font-size: 11px;
+            color: var(--text-3)
+        }
+
+        .nav-user-wrapper {
+            position: relative;
+        }
+
+        .nav-user-menu {
+            position: absolute;
+            left: 8px;
+            right: 8px;
+            bottom: 60px;
+            background: #fff;
+            border: 1px solid var(--border);
+            box-shadow: var(--sh-md);
+            border-radius: var(--r-sm);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 200;
+        }
+
+        .nav-user-menu.open {
+            display: flex;
+        }
+
+        .nav-user-menu button {
+            text-align: left;
+            padding: 10px 12px;
+            border: none;
+            background: #fff;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: var(--text-2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-user-menu button:hover {
+            background: var(--surface-3);
+            color: var(--text)
+        }
+
+        .nav-user-menu .danger {
+            color: var(--red);
+        }
+
+        .nav-user-menu .danger:hover {
+            background: var(--red-soft);
+        }
+
+        .profile-modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 400;
+            padding: 20px;
+        }
+
+        .profile-modal.active {
+            display: flex;
+        }
+
+        .profile-card {
+            background: #fff;
+            border-radius: var(--r);
+            border: 1px solid var(--border);
+            box-shadow: var(--sh-lg);
+            padding: 22px;
+            max-width: 360px;
+            width: 100%;
+            display: grid;
+            gap: 12px;
+        }
+
+        .profile-card h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        .profile-meta {
+            font-size: 0.9rem;
+            color: var(--text-2);
+            line-height: 1.6;
+        }
+
+        .profile-meta strong {
+            color: var(--text);
+        }
+
+
+        .app-main {
+            flex: 1;
+            margin-left: var(--nav-w);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+
+        .topbar {
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            padding: 0 28px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+
+        .topbar-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text)
+        }
+
+        .breadcrumb {
+            font-size: 0.8rem;
+            color: var(--text-3)
+        }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        .topbar-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: var(--r-xs);
+            border: 1px solid var(--border-mid);
+            background: var(--surface-2);
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: var(--text-2);
+            transition: all 140ms;
+        }
+
+        .topbar-btn:hover {
+            background: var(--surface-3);
+            border-color: var(--border-str);
+            color: var(--text)
+        }
+
+        .topbar-status {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            padding: 6px 12px;
+            border-radius: var(--r-pill);
+            background: var(--green-soft);
+            border: 1px solid rgba(23, 185, 120, 0.2);
+            font-size: 11.5px;
+            font-weight: 600;
+            color: var(--green);
+        }
+
+        .topbar-status::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse-dot 2.4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% {
+                box-shadow: 0 0 0 2px rgba(23, 185, 120, 0.15)
+            }
+            50% {
+                box-shadow: 0 0 0 5px rgba(23, 185, 120, 0.04)
+            }
+        }
+
+
+        .app-page {
+            padding: 28px
+        }
+
+
+        .panel {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            box-shadow: var(--sh-md);
+            animation: panel-in 340ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+        }
+
+        @keyframes panel-in {
+            from {
+                opacity: 0;
+                transform: translateY(8px)
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+
+        .stat-cards {
+            display: grid;
+            gap: 14px;
+            margin-bottom: 22px
+        }
+
+        .stat-cards-4 {
+            grid-template-columns:repeat(4, 1fr)
+        }
+
+        .stat-cards-3 {
+            grid-template-columns:repeat(3, 1fr)
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: var(--r);
+            padding: 20px 22px;
+            box-shadow: var(--sh-sm);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .stat-card-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between
+        }
+
+        .stat-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+        }
+
+        .stat-card-badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 8px;
+            border-radius: var(--r-pill);
+        }
+
+        .badge-up {
+            background: var(--green-soft);
+            color: var(--green)
+        }
+
+        .badge-down {
+            background: var(--red-soft);
+            color: var(--red)
+        }
+
+        .badge-neutral {
+            background: var(--surface-3);
+            color: var(--text-3)
+        }
+
+        .stat-card-value {
+            font-size: 1.7rem;
+            font-weight: 800;
+            color: var(--text);
+            letter-spacing: -0.03em;
+            line-height: 1
+        }
+
+        .stat-card-label {
+            font-size: 0.8rem;
+            color: var(--text-3);
+            font-weight: 500
+        }
+
+
+        .section-hd {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 22px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-hd h2 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text)
+        }
+
+        .section-hd .sub {
+            font-size: 0.8rem;
+            color: var(--text-3);
+            margin-top: 1px
+        }
+
+
+        .table-wrap {
+            overflow-x: auto
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        thead th {
+            padding: 10px 16px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-3);
+            background: var(--surface-2);
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+            white-space: nowrap;
+        }
+
+        tbody tr {
+            border-bottom: 1px solid var(--border);
+            transition: background 120ms
+        }
+
+        tbody tr:last-child {
+            border-bottom: none
+        }
+
+        tbody tr:hover {
+            background: var(--surface-2)
+        }
+
+        tbody td {
+            padding: 12px 16px;
+            font-size: 0.875rem;
+            color: var(--text-2);
+            vertical-align: middle
+        }
+
+        tbody td:first-child {
+            color: var(--text);
+            font-weight: 500
+        }
+
+        tbody td .mono {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--text-2)
+        }
+
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 3px 9px;
+            border-radius: var(--r-pill);
+            font-size: 11.5px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .chip-green {
+            background: var(--green-soft);
+            color: var(--green)
+        }
+
+        .chip-red {
+            background: var(--red-soft);
+            color: var(--red)
+        }
+
+        .chip-blue {
+            background: var(--blue-soft);
+            color: var(--blue)
+        }
+
+        .chip-amber {
+            background: var(--amber-soft);
+            color: var(--amber)
+        }
+
+        .chip-purple {
+            background: var(--purple-soft);
+            color: var(--purple)
+        }
+
+        .chip-gray {
+            background: var(--surface-3);
+            color: var(--text-3)
+        }
+
+        .chip::before {
+            content: '';
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: currentColor;
+            flex-shrink: 0
+        }
+
+
+        .form-grid {
+            display: grid;
+            gap: 14px
+        }
+
+        .form-grid-2 {
+            grid-template-columns:1fr 1fr
+        }
+
+        .form-grid-3 {
+            grid-template-columns:1fr 1fr 1fr
+        }
+
+        .form-field {
+            display: flex;
+            flex-direction: column;
+            gap: 5px
+        }
+
+        .form-field label {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--text-3);
+        }
+
+        input, textarea, select {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.875rem;
+            color: var(--text);
+            background: #fff;
+            border: 1.5px solid var(--border-mid);
+            border-radius: var(--r-xs);
+            padding: 9px 12px;
+            transition: border-color 130ms, box-shadow 130ms;
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: var(--text-3)
+        }
+
+        input:hover, textarea:hover, select:hover {
+            border-color: rgba(0, 0, 0, 0.2)
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px var(--blue-soft);
+        }
+
+        textarea {
+            resize: vertical;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            line-height: 1.6;
+            background: var(--surface-3);
+        }
+
+        select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2399a4b4' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 12px center;
+            padding-right: 34px;
+            cursor: pointer;
+        }
+
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            border: none;
+            border-radius: var(--r-xs);
+            padding: 9px 18px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 130ms ease;
+            color: #fff;
+            background: var(--blue);
+            box-shadow: 0 2px 10px rgba(68, 115, 245, 0.25);
+        }
+
+        .btn:hover {
+            background: var(--blue-dk);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 16px rgba(68, 115, 245, 0.32)
+        }
+
+        .btn:active {
+            transform: translateY(0)
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 0.8rem
+        }
+
+        .btn-ghost {
+            background: var(--surface-2);
+            color: var(--text-2);
+            box-shadow: var(--sh-xs);
+            border: 1.5px solid var(--border-mid);
+        }
+
+        .btn-ghost:hover {
+            background: var(--surface-3);
+            color: var(--text);
+            transform: translateY(-1px)
+        }
+
+        .btn-danger {
+            background: var(--red);
+            box-shadow: 0 2px 10px rgba(239, 74, 91, 0.25)
+        }
+
+        .btn-danger:hover {
+            background: #d93444;
+            box-shadow: 0 4px 16px rgba(239, 74, 91, 0.32)
+        }
+
+        .btn-green {
+            background: var(--green);
+            box-shadow: 0 2px 10px rgba(23, 185, 120, 0.25)
+        }
+
+        .btn-green:hover {
+            background: #13a068;
+            box-shadow: 0 4px 16px rgba(23, 185, 120, 0.32)
+        }
+
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff;
+            border: 1.5px solid var(--border-mid);
+            border-radius: var(--r-xs);
+            padding: 8px 12px;
+            transition: border-color 130ms, box-shadow 130ms;
+        }
+
+        .search-box:focus-within {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px var(--blue-soft)
+        }
+
+        .search-box input {
+            border: none;
+            background: none;
+            padding: 0;
+            font-size: 0.875rem;
+            box-shadow: none;
+            width: 200px;
+        }
+
+        .search-box input:focus {
+            box-shadow: none
+        }
+
+        .search-icon {
+            font-size: 0.9rem;
+            color: var(--text-3)
+        }
+
+
+        .empty {
+            text-align: center;
+            padding: 56px 24px;
+        }
+
+        .empty-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            opacity: 0.3
+        }
+
+        .empty h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-2);
+            margin-bottom: 6px
+        }
+
+        .empty p {
+            font-size: 0.85rem;
+            color: var(--text-3)
+        }
+
+
+        .toast-host {
+            position: fixed;
+            top: 18px;
+            right: 18px;
+            display: grid;
+            gap: 8px;
+            z-index: 9999
+        }
+
+        .toast {
+            min-width: 270px;
+            max-width: 380px;
+            padding: 14px 16px;
+            border-radius: var(--r-sm);
+            border: 1px solid var(--border-mid);
+            background: #fff;
+            box-shadow: var(--sh-lg);
+            animation: toast-in 200ms cubic-bezier(0.22, 0.61, 0.36, 1);
+        }
+
+        .toast.success {
+            border-left: 3px solid var(--green)
+        }
+
+        .toast.error {
+            border-left: 3px solid var(--red)
+        }
+
+        .toast.info {
+            border-left: 3px solid var(--blue)
+        }
+
+        .toast-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            margin-bottom: 3px;
+            color: var(--text)
+        }
+
+        .toast-msg {
+            font-size: 0.8rem;
+            color: var(--text-2);
+            line-height: 1.5
+        }
+
+        @keyframes toast-in {
+            from {
+                opacity: 0;
+                transform: translateX(12px) scale(0.97)
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1)
+            }
+        }
+
+
+        .check-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.86rem;
+            font-weight: 500;
+            color: var(--text-2);
+            cursor: pointer;
+        }
+
+        .check-row input[type=checkbox] {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--blue);
+            cursor: pointer
+        }
+
+
+        .sparkbar {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 32px
+        }
+
+        .sparkbar span {
+            flex: 1;
+            border-radius: 3px 3px 0 0;
+            background: var(--blue-soft);
+            min-width: 6px;
+            transition: background 140ms;
+        }
+
+        .sparkbar span:hover {
+            background: var(--blue)
+        }
+
+        .sparkbar span.active {
+            background: var(--blue)
+        }
+
+
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--border-mid);
+            border-radius: 999px
+        }
+
+
+        pre.console {
+            margin: 0;
+            min-height: 200px;
+            max-height: 440px;
+            overflow: auto;
+            border-radius: var(--r-sm);
+            border: 1.5px solid var(--border);
+            background: #f7f9fc;
+            padding: 16px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.79rem;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: var(--text-2);
+        }
+
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 11px;
+            border-radius: var(--r-pill);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 0.04em;
+        }
+
+        .status-badge.ok {
+            background: var(--green-soft);
+            color: var(--green);
+            border: 1px solid rgba(23, 185, 120, 0.22)
+        }
+
+        .status-badge.err {
+            background: var(--red-soft);
+            color: var(--red);
+            border: 1px solid rgba(239, 74, 91, 0.22)
+        }
+
+        .status-badge.idle {
+            background: var(--surface-3);
+            color: var(--text-3);
+            border: 1px solid var(--border)
+        }
+
+
+        .bank-card {
+            border-radius: 16px;
+            padding: 24px;
+            background: linear-gradient(135deg, var(--blue) 0%, #2a4fc0 60%, #1e3a8a 100%);
+            color: #fff;
+            box-shadow: 0 12px 36px rgba(68, 115, 245, 0.35);
+            position: relative;
+            overflow: hidden;
+            min-width: 260px;
+        }
+
+        .bank-card::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.06);
+            top: -60px;
+            right: -40px;
+            pointer-events: none;
+        }
+
+        .bank-card-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            opacity: 0.6;
+            margin-bottom: 16px
+        }
+
+        .bank-card-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1rem;
+            letter-spacing: 0.14em;
+            margin-bottom: 20px;
+            opacity: 0.9
+        }
+
+        .bank-card-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end
+        }
+
+        .bank-card-holder {
+            font-weight: 700;
+            font-size: 0.9rem
+        }
+
+        .bank-card-meta {
+            font-size: 0.75rem;
+            opacity: 0.6;
+            text-align: right
+        }
+
+        .bank-card-chip {
+            width: 38px;
+            height: 28px;
+            border-radius: 5px;
+            background: linear-gradient(135deg, #e8c96a, #c9a03d);
+            margin-bottom: 14px;
+        }
+
+
+        .avatar-sm {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--blue), #8ab4ff);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+
+        @media (max-width: 960px) {
+            .app-nav {
+                transform: translateX(-100%);
+                transition: transform 200ms
+            }
+
+            .app-nav.open {
+                transform: translateX(0)
+            }
+
+            .app-main {
+                margin-left: 0
+            }
+
+            .stat-cards-4, .stat-cards-3 {
+                grid-template-columns:repeat(2, 1fr)
+            }
+
+            .features-grid {
+                grid-template-columns:1fr 1fr
+            }
+
+            .hero {
+                grid-template-columns:1fr;
+                padding: 60px 24px
+            }
+
+            .hero-visual {
+                display: none
+            }
+
+            .land-nav {
+                padding: 16px 24px
+            }
+
+            .features {
+                padding: 60px 24px
+            }
+
+            .stats-bar {
+                grid-template-columns:repeat(2, 1fr);
+                padding: 40px 24px
+            }
+
+            .land-footer {
+                padding: 24px;
+                flex-direction: column;
+                gap: 8px;
+                text-align: center
+            }
+        }
+
+        @media (max-width: 600px) {
+            .stat-cards-4, .stat-cards-3 {
+                grid-template-columns:1fr
+            }
+
+            .features-grid {
+                grid-template-columns:1fr
+            }
+
+            .stats-bar {
+                grid-template-columns:1fr
+            }
+
+            .form-grid-2, .form-grid-3 {
+                grid-template-columns:1fr
+            }
+
+            .auth-card {
+                margin: 14px;
+                padding: 28px 20px
+            }
+        }
+
+
+        .panel:nth-child(1) {
+            animation-delay: 0ms
+        }
+
+        .panel:nth-child(2) {
+            animation-delay: 50ms
+        }
+
+        .panel:nth-child(3) {
+            animation-delay: 100ms
+        }
+
+        .panel:nth-child(4) {
+            animation-delay: 150ms
+        }
+
+        .stat-card:nth-child(1) {
+            animation: panel-in 340ms 0ms both cubic-bezier(0.22, 0.61, 0.36, 1)
+        }
+
+        .stat-card:nth-child(2) {
+            animation: panel-in 340ms 50ms both cubic-bezier(0.22, 0.61, 0.36, 1)
+        }
+
+        .stat-card:nth-child(3) {
+            animation: panel-in 340ms 100ms both cubic-bezier(0.22, 0.61, 0.36, 1)
+        }
+
+        .stat-card:nth-child(4) {
+            animation: panel-in 340ms 150ms both cubic-bezier(0.22, 0.61, 0.36, 1)
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="page active" id="page-home">
+    <nav class="land-nav">
+        <div class="land-logo">
+            <div class="logo-mark">N</div>
+            NovaPay
+        </div>
+        <div class="land-nav-links">
+            <a onclick="navigate('home')">Home</a>
+            <a onclick="navigate('home')">Features</a>
+            <a onclick="navigate('home')">Docs</a>
+            <a class="btn-nav" onclick="navigate('login')">Sign In</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-copy">
+            <div class="hero-badge">✦ Banking API Platform</div>
+            <h1>Modern banking<br><em>infrastructure</em><br>for developers</h1>
+            <p class="hero-sub">NovaPay gives your team a full-stack banking demo — authentication, customer management,
+                cards, transactions, and a live API playground in one place.</p>
+            <div class="hero-ctas">
+                <button class="btn-hero-primary" onclick="navigate('login')">Get started free</button>
+                <button class="btn-hero-secondary" onclick="navigate('login')">Sign in →</button>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-card">
+                <div class="hero-card-header">
+                    <span class="hero-card-title">Virtual Card</span>
+                    <div class="hero-chip">CHIP</div>
+                </div>
+                <div class="hero-card-number">4716 •••• •••• 8821</div>
+                <div class="hero-card-row">
+                    <div class="hero-card-name">A. Karimov</div>
+                    <div class="hero-card-exp">12/28</div>
+                </div>
+                <div class="hero-stat-pills">
+                    <div class="stat-pill">
+                        <div class="stat-pill-label">Balance</div>
+                        <div class="stat-pill-value">$48,210</div>
+                    </div>
+                    <div class="stat-pill">
+                        <div class="stat-pill-label">This month</div>
+                        <div class="stat-pill-value up">+12.4%</div>
+                    </div>
+                    <div class="stat-pill">
+                        <div class="stat-pill-label">Transactions</div>
+                        <div class="stat-pill-value">1,284</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="section-label">Platform features</div>
+        <h2 class="section-title">Everything you need to build banking apps</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon" style="background:var(--blue-soft)">🔐</div>
+                <h3>JWT Authentication</h3>
+                <p>Secure login, registration, and token refresh. Role-based access with bearer token management.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background:var(--green-soft)">👥</div>
+                <h3>Customer Management</h3>
+                <p>Full CRUD for customer profiles with pagination, search, and detailed account views.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background:var(--amber-soft)">💳</div>
+                <h3>Card Issuance</h3>
+                <p>Virtual and physical card management linked to customer accounts with status tracking.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background:var(--purple-soft)">📊</div>
+                <h3>Transactions</h3>
+                <p>Real-time transaction history per card with filtering, amount tracking, and status badges.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background:var(--red-soft)">🏢</div>
+                <h3>Organizations</h3>
+                <p>Manage merchant organizations and categories. Paginated listings with full detail views.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background:var(--blue-soft)">🧪</div>
+                <h3>API Playground</h3>
+                <p>Send any authenticated or public request directly from the UI. Inspect raw JSON responses.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats-bar">
+        <div class="stats-bar-item">
+            <div class="num">99.9%</div>
+            <div class="lbl">API Uptime</div>
+        </div>
+        <div class="stats-bar-item">
+            <div class="num">2.4ms</div>
+            <div class="lbl">Avg Response</div>
+        </div>
+        <div class="stats-bar-item">
+            <div class="num">50K+</div>
+            <div class="lbl">Transactions/day</div>
+        </div>
+        <div class="stats-bar-item">
+            <div class="num">128-bit</div>
+            <div class="lbl">Encryption</div>
+        </div>
+    </div>
+
+    <footer class="land-footer">
+        <span>© 2026 NovaPay Banking Platform</span>
+        <span>Built as a demo — not a real financial service</span>
+    </footer>
+</div>
+
+
+<div class="page" id="page-login">
+    <div class="auth-card">
+        <div class="auth-logo">
+            <div class="logo-mark">N</div>
+            NovaPay
+        </div>
+        <h2>Welcome back</h2>
+        <p class="auth-sub">Sign in to your account to continue</p>
+        <form class="form-grid" onsubmit="handleLogin(event)">
+            <div class="form-field">
+                <label>Email address</label>
+                <input id="loginEmail" placeholder="you@example.com" required type="email">
+            </div>
+            <div class="form-field">
+                <label>Password</label>
+                <input id="loginPassword" placeholder="••••••••" required type="password">
+            </div>
+            <button class="btn" style="margin-top:6px" type="submit">Sign in</button>
+        </form>
+        <p class="auth-link">Don't have an account? <a onclick="navigate('register')">Create one</a></p>
+        <p class="auth-link" style="margin-top:8px"><a onclick="navigate('home')" style="color:var(--text-3)">← Back to
+            home</a></p>
+    </div>
+</div>
+
+
+<div class="page" id="page-register">
+    <div class="auth-card" style="max-width:500px">
+        <div class="auth-logo">
+            <div class="logo-mark">N</div>
+            NovaPay
+        </div>
+        <h2>Create account</h2>
+        <p class="auth-sub">Fill in your details to get started</p>
+        <form class="form-grid" onsubmit="handleRegister(event)">
+            <div class="form-grid form-grid-2">
+                <div class="form-field">
+                    <label>First Name</label>
+                    <input name="firstName" placeholder="Amir" required>
+                </div>
+                <div class="form-field">
+                    <label>Last Name</label>
+                    <input name="lastName" placeholder="Karimov" required>
+                </div>
+            </div>
+            <div class="form-field">
+                <label>Middle Name</label>
+                <input name="middleName" placeholder="Optional">
+            </div>
+            <div class="form-field">
+                <label>Email</label>
+                <input name="email" placeholder="you@gmail.com" required type="email">
+            </div>
+            <div class="form-grid form-grid-2">
+                <div class="form-field">
+                    <label>PNFL (14 digits)</label>
+                    <input name="pnfl" pattern="[0-9]{14}" placeholder="12345678901234" required>
+                </div>
+                <div class="form-field">
+                    <label>Birth Date</label>
+                    <input name="birthDate" required type="date">
+                </div>
+            </div>
+            <div class="form-field">
+                <label>House Number</label>
+                <input name="houseNumber" placeholder="42A">
+            </div>
+            <div class="form-grid form-grid-2">
+                <div class="form-field">
+                    <label>Password</label>
+                    <input minlength="6" name="password" placeholder="••••••••" required type="password">
+                </div>
+                <div class="form-field">
+                    <label>Confirm Password</label>
+                    <input minlength="6" name="confirmPassword" placeholder="••••••••" required type="password">
+                </div>
+            </div>
+            <button class="btn" style="margin-top:6px" type="submit">Create account</button>
+        </form>
+        <p class="auth-link">Already have an account? <a onclick="navigate('login')">Sign in</a></p>
+        <p class="auth-link" style="margin-top:8px"><a onclick="navigate('home')" style="color:var(--text-3)">← Back to
+            home</a></p>
+    </div>
+</div>
+
+
+<div class="app-shell" id="app-shell">
+
+
+    <nav class="app-nav" id="appNav">
+        <div class="nav-logo">
+            <div class="logo-mark">N</div>
+            NovaPay
+        </div>
+
+        <div class="nav-section-label">Overview</div>
+        <a class="nav-item active" data-page="dashboard" onclick="appNav('dashboard')">
+            <span class="nav-icon">📊</span> Dashboard
+        </a>
+
+        <div class="nav-section-label">Banking</div>
+        <a class="nav-item" data-page="customers" onclick="appNav('customers')">
+            <span class="nav-icon">👥</span> Customers
+        </a>
+        <a class="nav-item" data-page="cards" onclick="appNav('cards')">
+            <span class="nav-icon">💳</span> Cards
+        </a>
+        <a class="nav-item" data-page="transactions" onclick="appNav('transactions')">
+            <span class="nav-icon">📑</span> Transactions
+        </a>
+
+        <div class="nav-section-label">Configuration</div>
+        <a class="nav-item" data-page="organizations" onclick="appNav('organizations')">
+            <span class="nav-icon">🏢</span> Organizations
+        </a>
+        <a class="nav-item" data-page="categories" onclick="appNav('categories')">
+            <span class="nav-icon">🗂️</span> Categories
+        </a>
+
+        <div class="nav-section-label">Developer</div>
+        <a class="nav-item" data-page="playground" onclick="appNav('playground')">
+            <span class="nav-icon">🧪</span> API Playground
+        </a>
+        <a class="nav-item" data-page="session" onclick="appNav('session')">
+            <span class="nav-icon">🔑</span> Session & Tokens
+        </a>
+
+        <div class="nav-footer nav-user-wrapper">
+            <div class="nav-user" id="navUserToggle" onclick="toggleProfileMenu(event)">
+                <div class="nav-avatar" id="navAvatar">??</div>
+                <div class="nav-user-info">
+                    <div class="nav-user-name" id="navUserName">Guest</div>
+                    <div class="nav-user-role" id="navUserRole">Guest</div>
+                </div>
+            </div>
+            <div class="nav-user-menu" id="navUserMenu">
+                <button onclick="openPersonalInfo()">Personal info</button>
+                <button onclick="openSettings()">Settings</button>
+                <button class="danger" onclick="handleLogout()">Log out</button>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="app-main">
+
+        <div class="topbar">
+            <div class="topbar-left">
+                <div>
+                    <div class="topbar-title" id="topbarTitle">Dashboard</div>
+                    <div class="breadcrumb" id="topbarCrumb">NovaPay / Dashboard</div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="topbar-status" id="authStatus">Authenticated</div>
+                <button class="topbar-btn" onclick="appNav('session')" title="Session">🔑</button>
+                <button class="topbar-btn" onclick="appNav('playground')" title="API Playground">🧪</button>
+            </div>
+        </div>
+
+
+        <div class="app-page" id="app-dashboard">
+            <div class="stat-cards stat-cards-4">
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <div class="stat-card-icon" style="background:var(--blue-soft)">👥</div>
+                        <span class="stat-card-badge badge-up">+8.2%</span>
+                    </div>
+                    <div class="stat-card-value">2,847</div>
+                    <div class="stat-card-label">Total Customers</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <div class="stat-card-icon" style="background:var(--green-soft)">💳</div>
+                        <span class="stat-card-badge badge-up">+3.1%</span>
+                    </div>
+                    <div class="stat-card-value">5,124</div>
+                    <div class="stat-card-label">Active Cards</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <div class="stat-card-icon" style="background:var(--amber-soft)">💸</div>
+                        <span class="stat-card-badge badge-up">+14.7%</span>
+                    </div>
+                    <div class="stat-card-value">$1.24M</div>
+                    <div class="stat-card-label">Volume (30d)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-card-top">
+                        <div class="stat-card-icon" style="background:var(--purple-soft)">📑</div>
+                        <span class="stat-card-badge badge-down">-2.0%</span>
+                    </div>
+                    <div class="stat-card-value">48,291</div>
+                    <div class="stat-card-label">Transactions (30d)</div>
+                </div>
+            </div>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+
+                <div class="panel">
+                    <div class="section-hd">
+                        <div><h2>Recent Transactions</h2>
+                            <div class="sub">Last 24 hours</div>
+                        </div>
+                        <button class="btn btn-ghost btn-sm" onclick="appNav('transactions')">View all</button>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Amount</th>
+                                <th>Card</th>
+                                <th>Status</th>
+                            </tr>
+                            </thead>
+                            <tbody id="dashTxTable">
+                            <tr>
+                                <td>#TXN-4821</td>
+                                <td>$142.50</td>
+                                <td class="mono">••4821</td>
+                                <td><span class="chip chip-green">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>#TXN-4820</td>
+                                <td>$89.99</td>
+                                <td class="mono">••6622</td>
+                                <td><span class="chip chip-green">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>#TXN-4819</td>
+                                <td>$1,200.00</td>
+                                <td class="mono">••8821</td>
+                                <td><span class="chip chip-amber">Pending</span></td>
+                            </tr>
+                            <tr>
+                                <td>#TXN-4818</td>
+                                <td>$23.40</td>
+                                <td class="mono">••3314</td>
+                                <td><span class="chip chip-green">Completed</span></td>
+                            </tr>
+                            <tr>
+                                <td>#TXN-4817</td>
+                                <td>$560.00</td>
+                                <td class="mono">••9902</td>
+                                <td><span class="chip chip-red">Failed</span></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+
+                <div style="display:grid;gap:16px;align-content:start">
+                    <div class="panel" style="padding:22px">
+                        <div class="section-hd" style="padding:0 0 14px;margin-bottom:16px">
+                            <div><h2>Quick Actions</h2></div>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+                            <button class="btn btn-ghost" onclick="appNav('customers')"
+                                    style="justify-content:flex-start;gap:10px;padding:12px 14px">
+                                <span>👥</span> Customers
+                            </button>
+                            <button class="btn btn-ghost" onclick="appNav('cards')"
+                                    style="justify-content:flex-start;gap:10px;padding:12px 14px">
+                                <span>💳</span> Cards
+                            </button>
+                            <button class="btn btn-ghost" onclick="appNav('transactions')"
+                                    style="justify-content:flex-start;gap:10px;padding:12px 14px">
+                                <span>📑</span> Transactions
+                            </button>
+                            <button class="btn btn-ghost" onclick="appNav('playground')"
+                                    style="justify-content:flex-start;gap:10px;padding:12px 14px">
+                                <span>🧪</span> Playground
+                            </button>
+                        </div>
+                    </div>
+                    <div class="panel" style="padding:22px">
+                        <div class="section-hd" style="padding:0 0 12px;margin-bottom:14px">
+                            <div><h2>Transaction Volume</h2>
+                                <div class="sub">Last 7 days</div>
+                            </div>
+                        </div>
+                        <div class="sparkbar" style="height:52px;align-items:flex-end">
+                            <span style="height:40%"></span>
+                            <span style="height:65%"></span>
+                            <span style="height:55%"></span>
+                            <span style="height:80%"></span>
+                            <span style="height:60%"></span>
+                            <span class="active" style="height:90%"></span>
+                            <span style="height:72%"></span>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:11px;color:var(--text-3)">
+                            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="panel" style="padding:20px 22px">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px">
+                    <div><h2 style="margin:0 0 2px;font-size:0.92rem">System Status</h2>
+                        <div style="font-size:0.8rem;color:var(--text-3)">All services operational</div>
+                    </div>
+                    <div style="display:flex;gap:12px;flex-wrap:wrap">
+                        <div style="display:flex;align-items:center;gap:7px;font-size:0.82rem;color:var(--text-2)"><span
+                                class="chip chip-green">Auth API</span></div>
+                        <div style="display:flex;align-items:center;gap:7px;font-size:0.82rem;color:var(--text-2)"><span
+                                class="chip chip-green">Customer Service</span></div>
+                        <div style="display:flex;align-items:center;gap:7px;font-size:0.82rem;color:var(--text-2)"><span
+                                class="chip chip-green">Card Service</span></div>
+                        <div style="display:flex;align-items:center;gap:7px;font-size:0.82rem;color:var(--text-2)"><span
+                                class="chip chip-green">Transaction Engine</span></div>
+                        <div style="display:flex;align-items:center;gap:7px;font-size:0.82rem;color:var(--text-2)"><span
+                                class="chip chip-amber">Org Service</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="app-page" id="app-customers" style="display:none">
+            <div class="panel" style="margin-bottom:16px">
+                <div class="section-hd">
+                    <div><h2>Customers</h2>
+                        <div class="sub">Manage all customer accounts</div>
+                    </div>
+                    <div class="toolbar">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input id="customerSearch" oninput="filterCustomers(this.value)"
+                                   placeholder="Search customers…">
+                        </div>
+                    </div>
+                </div>
+                <div style="padding:16px 22px;border-bottom:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap">
+                    <div class="form-field" style="flex:1;min-width:120px">
+                        <label>Customer ID</label>
+                        <input id="custIdInput" min="1" placeholder="e.g. 5" type="number">
+                    </div>
+                    <div style="display:flex;align-items:flex-end;gap:8px">
+                        <button class="btn" onclick="fetchCustomerById()">GET by ID</button>
+                    </div>
+                    <div class="form-field" style="flex:1;min-width:80px">
+                        <label>Page</label>
+                        <input id="custPage" min="0" type="number" value="0">
+                    </div>
+                    <div class="form-field" style="flex:1;min-width:80px">
+                        <label>Size</label>
+                        <input id="custSize" min="1" type="number" value="10">
+                    </div>
+                    <div style="display:flex;align-items:flex-end">
+                        <button class="btn btn-ghost" onclick="fetchCustomers()">Load page</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>PNFL</th>
+                            <th>Birth Date</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="customersTable">
+                        <tr>
+                            <td colspan="6">
+                                <div class="empty">
+                                    <div class="empty-icon">👥</div>
+                                    <h3>No data loaded</h3>
+                                    <p>Use the controls above to fetch customers</p></div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="app-page" id="app-cards" style="display:none">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+
+                <div class="panel">
+                    <div class="section-hd">
+                        <div><h2>Cards by Customer</h2></div>
+                    </div>
+                    <div style="padding:16px 22px">
+                        <div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:16px;flex-wrap:wrap">
+                            <div class="form-field" style="flex:1">
+                                <label>Customer ID</label>
+                                <input id="cardCustId" min="1" placeholder="1" type="number">
+                            </div>
+                            <button class="btn" onclick="fetchCardsByCustomer()">Fetch Cards</button>
+                        </div>
+                        <div id="cardsVisual" style="display:grid;gap:12px">
+                            <div class="empty">
+                                <div class="empty-icon">💳</div>
+                                <h3>Enter a customer ID</h3>
+                                <p>Cards will appear here</p></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <div class="section-hd">
+                        <div><h2>Transactions by Card</h2></div>
+                    </div>
+                    <div style="padding:16px 22px">
+                        <div style="display:flex;gap:10px;align-items:flex-end;margin-bottom:16px;flex-wrap:wrap">
+                            <div class="form-field" style="flex:1">
+                                <label>Card ID</label>
+                                <input id="txCardId" min="1" placeholder="1" type="number">
+                            </div>
+                            <button class="btn" onclick="fetchTransactionsByCard()">Fetch Txns</button>
+                        </div>
+                        <div class="table-wrap">
+                            <table>
+                                <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Amount</th>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                                </thead>
+                                <tbody id="cardTxTable">
+                                <tr>
+                                    <td colspan="4">
+                                        <div class="empty" style="padding:28px 0">
+                                            <div class="empty-icon">📑</div>
+                                            <h3>No transactions</h3></div>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="app-page" id="app-transactions" style="display:none">
+            <div class="panel">
+                <div class="section-hd">
+                    <div><h2>Transactions</h2>
+                        <div class="sub">All transactions across cards</div>
+                    </div>
+                    <div class="toolbar">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input id="txSearch" oninput="filterTransactions(this.value)"
+                                   placeholder="Search transactions…">
+                        </div>
+                    </div>
+                </div>
+                <div style="padding:16px 22px;border-bottom:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap">
+                    <div class="form-field" style="flex:1;min-width:100px">
+                        <label>Card ID</label>
+                        <input id="allTxCardId" min="1" placeholder="Card ID" type="number">
+                    </div>
+                    <div style="display:flex;align-items:flex-end">
+                        <button class="btn" onclick="fetchAllTransactions()">Load</button>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Amount</th>
+                            <th>Card ID</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Description</th>
+                        </tr>
+                        </thead>
+                        <tbody id="txTable">
+                        <tr>
+                            <td colspan="6">
+                                <div class="empty">
+                                    <div class="empty-icon">📑</div>
+                                    <h3>No transactions loaded</h3>
+                                    <p>Enter a card ID above to load transactions</p></div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="app-page" id="app-organizations" style="display:none">
+            <div class="panel">
+                <div class="section-hd">
+                    <div><h2>Organizations</h2>
+                        <div class="sub">Registered merchant organizations</div>
+                    </div>
+                    <div class="toolbar">
+                        <div class="search-box">
+                            <span class="search-icon">🔍</span>
+                            <input id="orgSearch" oninput="filterOrgs(this.value)" placeholder="Search organizations…">
+                        </div>
+                    </div>
+                </div>
+                <div style="padding:16px 22px;border-bottom:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+                    <div class="form-field"><label>Page</label><input id="orgPage" min="0" type="number" value="0">
+                    </div>
+                    <div class="form-field"><label>Size</label><input id="orgSize" min="1" type="number" value="10">
+                    </div>
+                    <button class="btn" onclick="fetchOrganizations()">Load</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                        </thead>
+                        <tbody id="orgsTable">
+                        <tr>
+                            <td colspan="5">
+                                <div class="empty">
+                                    <div class="empty-icon">🏢</div>
+                                    <h3>No organizations loaded</h3>
+                                    <p>Click Load to fetch organizations</p></div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="app-page" id="app-categories" style="display:none">
+            <div class="panel">
+                <div class="section-hd">
+                    <div><h2>Organization Categories</h2>
+                        <div class="sub">Category taxonomy for organizations</div>
+                    </div>
+                </div>
+                <div style="padding:16px 22px;border-bottom:1px solid var(--border);display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+                    <div class="form-field"><label>Page</label><input id="catPage" min="0" type="number" value="0">
+                    </div>
+                    <div class="form-field"><label>Size</label><input id="catSize" min="1" type="number" value="10">
+                    </div>
+                    <button class="btn" onclick="fetchCategories()">Load</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Organizations</th>
+                        </tr>
+                        </thead>
+                        <tbody id="catsTable">
+                        <tr>
+                            <td colspan="4">
+                                <div class="empty">
+                                    <div class="empty-icon">🗂️</div>
+                                    <h3>No categories loaded</h3>
+                                    <p>Click Load to fetch categories</p></div>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="app-page" id="app-playground" style="display:none">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                <div class="panel" style="padding:24px">
+                    <div class="section-hd" style="padding:0 0 16px;margin-bottom:18px">
+                        <div><h2>Request Builder</h2>
+                            <div class="sub">Craft and send API requests</div>
+                        </div>
+                    </div>
+                    <form class="form-grid" onsubmit="sendPlaygroundRequest(event)">
+                        <div style="display:flex;gap:10px">
+                            <div class="form-field" style="width:120px">
+                                <label>Method</label>
+                                <select id="pgMethod">
+                                    <option>GET</option>
+                                    <option>POST</option>
+                                    <option>PUT</option>
+                                    <option>DELETE</option>
+                                    <option>PATCH</option>
+                                </select>
+                            </div>
+                            <div class="form-field" style="flex:1">
+                                <label>Path</label>
+                                <input id="pgPath" placeholder="/api/customers" required>
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label>Request Body (JSON)</label>
+                            <textarea id="pgBody" placeholder='{"key": "value"}' rows="7"></textarea>
+                        </div>
+                        <label class="check-row">
+                            <input checked id="pgAuth" type="checkbox">
+                            <span>Send Bearer token</span>
+                        </label>
+                        <div style="display:flex;gap:10px;margin-top:4px">
+                            <button class="btn" style="flex:1" type="submit">⚡ Send Request</button>
+                            <button class="btn btn-ghost" onclick="clearPlayground()" type="button">Clear</button>
+                        </div>
+                    </form>
+
+                    <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border)">
+                        <div style="font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-3);margin-bottom:10px">
+                            Quick Presets
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:7px">
+                            <button class="btn btn-ghost btn-sm"
+                                    onclick="setPreset('GET','/api/customers?page=0&size=10')">GET Customers
+                            </button>
+                            <button class="btn btn-ghost btn-sm" onclick="setPreset('GET','/api/customers/1')">GET
+                                Customer #1
+                            </button>
+                            <button class="btn btn-ghost btn-sm" onclick="setPreset('GET','/api/cards/customer/1')">
+                                Cards of Cust #1
+                            </button>
+                            <button class="btn btn-ghost btn-sm" onclick="setPreset('GET','/api/transactions/card/1')">
+                                Txns of Card #1
+                            </button>
+                            <button class="btn btn-ghost btn-sm"
+                                    onclick="setPreset('GET','/api/organizations?page=0&size=10')">GET Orgs
+                            </button>
+                            <button class="btn btn-ghost btn-sm"
+                                    onclick="setPreset('GET','/api/org-categories?page=0&size=10')">GET Categories
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel" style="padding:24px">
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;padding-bottom:16px;border-bottom:1px solid var(--border)">
+                        <div>
+                            <h2 style="font-size:0.95rem;margin:0 0 2px">Response</h2>
+                            <div style="font-size:0.8rem;color:var(--text-3)">JSON output</div>
+                        </div>
+                        <span class="status-badge idle" id="pgStatus">Ready</span>
+                    </div>
+                    <pre class="console" id="pgOutput">// Response will appear here after you send a request.</pre>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="app-page" id="app-session" style="display:none">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
+                <div class="panel" style="padding:24px">
+                    <div class="section-hd" style="padding:0 0 16px;margin-bottom:18px">
+                        <div><h2>Session Status</h2></div>
+                        <div class="topbar-status" id="sessionAuthStatus">Authenticated</div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label>Access Token</label>
+                            <textarea id="sessionAccessToken" placeholder="Not authenticated" readonly
+                                      rows="8"></textarea>
+                        </div>
+                        <div style="display:flex;gap:10px">
+                            <button class="btn btn-ghost" onclick="refreshToken()" style="flex:1">⟳ Refresh Token
+                            </button>
+                            <button class="btn btn-danger" onclick="handleLogout()" style="flex:1">Clear Session
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel" style="padding:24px">
+                    <div class="section-hd" style="padding:0 0 16px;margin-bottom:18px">
+                        <div><h2>Refresh Token</h2></div>
+                    </div>
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <textarea id="sessionRefreshToken" placeholder="Not authenticated" readonly
+                                      rows="8"></textarea>
+                        </div>
+                        <div style="background:var(--blue-soft2);border:1px solid rgba(68,115,245,0.15);border-radius:var(--r-xs);padding:14px">
+                            <div style="font-size:0.8rem;color:var(--text-2);line-height:1.6">
+                                <strong style="color:var(--blue)">Tip:</strong> Use the <strong>Refresh Token</strong>
+                                to get a new access token when it expires. The refresh token is long-lived and stored
+                                securely.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+                <div class="panel" style="padding:24px">
+                    <div class="section-hd" style="padding:0 0 16px;margin-bottom:16px">
+                        <div><h2>Quick Sign In</h2>
+                            <div class="sub">Re-authenticate to refresh your session</div>
+                        </div>
+                    </div>
+                    <form class="form-grid" onsubmit="handleLogin(event)">
+                        <div class="form-field"><label>Email</label><input id="sessLoginEmail" placeholder="you@example.com"
+                                                                           type="email"></div>
+                        <div class="form-field"><label>Password</label><input id="sessLoginPassword" placeholder="••••••••"
+                                                                              type="password"></div>
+                        <button class="btn" type="submit">Sign in</button>
+                    </form>
+                </div>
+                <div class="panel" style="padding:24px">
+                    <div class="section-hd" style="padding:0 0 16px;margin-bottom:16px">
+                        <div><h2>Token Info</h2></div>
+                    </div>
+                    <div id="tokenInfo" style="display:grid;gap:10px">
+                        <div style="background:var(--surface-3);border-radius:var(--r-xs);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+                            <span style="font-size:0.83rem;color:var(--text-2)">Token present</span>
+                            <span class="chip chip-gray" id="tokenPresent">No</span>
+                        </div>
+                        <div style="background:var(--surface-3);border-radius:var(--r-xs);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+                            <span style="font-size:0.83rem;color:var(--text-2)">Refresh token present</span>
+                            <span class="chip chip-gray" id="refreshPresent">No</span>
+                        </div>
+                        <div style="background:var(--surface-3);border-radius:var(--r-xs);padding:12px 14px;display:flex;justify-content:space-between;align-items:center">
+                            <span style="font-size:0.83rem;color:var(--text-2)">Base URL</span>
+                            <span style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--text-3)">window.location.origin</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<div class="toast-host" id="toastHost"></div>
+<div class="profile-modal" id="profileModal" onclick="closeProfileModal(event)">
+    <div class="profile-card" onclick="event.stopPropagation()">
+        <div style="display:flex;align-items:center;gap:12px">
+            <div class="nav-avatar" id="profileAvatar">??</div>
+            <div>
+                <h3 id="profileName">Guest</h3>
+                <div class="profile-meta" id="profileEmail">Not provided</div>
+            </div>
+        </div>
+        <div class="profile-meta"><strong>Role:</strong> <span id="profileRole">Guest</span></div>
+        <div style="display:flex;gap:10px;margin-top:6px">
+            <button class="btn btn-ghost" onclick="openSettings();closeProfileModal();" style="flex:1">Settings</button>
+            <button class="btn btn-danger" onclick="handleLogout();closeProfileModal();" style="flex:1">Log out</button>
+        </div>
+    </div>
+</div>
+
+<script>
+
+    const state = {
+        accessToken: localStorage.getItem('novapay_token') || '',
+        refreshToken: localStorage.getItem('novapay_refresh') || '',
+        user: (() => {
+            try {
+                return JSON.parse(localStorage.getItem('novapay_user'));
+            } catch {
+                return null;
+            }
+        })(),
+        currentAppPage: 'dashboard',
+        customersData: [],
+        transactionsData: [],
+        orgsData: [],
+    };
+
+    const backendState = {online: false, lastChecked: 0};
+
+    const offlineOverlay = document.createElement('div');
+    offlineOverlay.id = 'offlineOverlay';
+    offlineOverlay.style.cssText = 'position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(13,20,32,0.62);backdrop-filter:blur(6px);z-index:9999;color:#fff;text-align:center;padding:24px';
+    offlineOverlay.innerHTML = `
+    <div style="background:rgba(0,0,0,0.6);padding:24px 28px;border-radius:14px;max-width:420px;box-shadow:0 10px 40px rgba(0,0,0,0.25);">
+      <div style="font-size:1.2rem;font-weight:700;margin-bottom:6px">Backend unreachable</div>
+      <div style="font-size:0.95rem;line-height:1.5;color:rgba(255,255,255,0.86);margin-bottom:16px">
+        The app is paused until it can reach the server. Please start the backend and retry.
+      </div>
+      <button data-allow-offline="true" id="retryBackendBtn" class="btn" style="width:100%">Retry connection</button>
+    </div>
+  `;
+    document.body.appendChild(offlineOverlay);
+
+    const topbarRight = document.querySelector('.topbar-right');
+    if (topbarRight) {
+        const badge = document.createElement('div');
+        badge.id = 'backendStatus';
+        badge.className = 'topbar-status';
+        badge.textContent = 'Checking...';
+        topbarRight.prepend(badge);
+    }
+
+    function buildDisplayName(user) {
+        if (!user) return 'Signed out';
+        const first = (user.firstName || '').trim();
+        const last = (user.lastName || '').trim();
+        const combined = `${first} ${last}`.trim();
+        if (combined.length) return combined;
+        if (user.email) return user.email;
+        return 'User';
+    }
+
+    function initialsFrom(user) {
+        if (!user) return '??';
+        const name = buildDisplayName(user);
+        const parts = name.split(' ').filter(Boolean);
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function applyUserProfile(user) {
+        const nameEl = document.getElementById('navUserName');
+        const avatarEl = document.getElementById('navAvatar');
+        const roleEl = document.getElementById('navUserRole');
+        if (nameEl) nameEl.textContent = buildDisplayName(user);
+        if (avatarEl) avatarEl.textContent = initialsFrom(user);
+        if (roleEl) roleEl.textContent = (user && user.role) ? user.role : 'Guest';
+    }
+
+    let profileMenuOpen = false;
+
+    function toggleProfileMenu(event) {
+        event.stopPropagation();
+        const menu = document.getElementById('navUserMenu');
+        if (!menu) return;
+        profileMenuOpen = !profileMenuOpen;
+        menu.classList.toggle('open', profileMenuOpen);
+    }
+
+    function closeProfileMenu() {
+        const menu = document.getElementById('navUserMenu');
+        if (!menu) return;
+        profileMenuOpen = false;
+        menu.classList.remove('open');
+    }
+
+    document.addEventListener('click', (event) => {
+        if (profileMenuOpen && !event.target.closest('.nav-user-wrapper')) {
+            closeProfileMenu();
+        }
+    });
+
+    function openPersonalInfo() {
+        closeProfileMenu();
+        const user = state.user || {};
+        document.getElementById('profileName').textContent = buildDisplayName(user);
+        document.getElementById('profileEmail').textContent = user.email || 'Not provided';
+        document.getElementById('profileRole').textContent = user.role || 'Guest';
+        document.getElementById('profileAvatar').textContent = initialsFrom(user);
+        document.getElementById('profileModal').classList.add('active');
+    }
+
+    function closeProfileModal(event) {
+        if (event) event.stopPropagation();
+        document.getElementById('profileModal').classList.remove('active');
+    }
+
+    function openSettings() {
+        closeProfileMenu();
+        navigate('session');
+    }
+
+    function toggleControls(disabled) {
+        const nodes = document.querySelectorAll('button, input, select, textarea');
+        nodes.forEach(n => {
+            if (n.dataset && n.dataset.allowOffline === 'true') return;
+            n.disabled = disabled;
+        });
+    }
+
+    function updateBackendUi(isOnline) {
+        backendState.online = isOnline;
+        const badge = document.getElementById('backendStatus');
+        if (badge) {
+            badge.textContent = isOnline ? 'Backend online' : 'Backend offline';
+            badge.style.background = isOnline ? 'var(--green-soft)' : 'var(--red-soft)';
+            badge.style.borderColor = isOnline ? 'rgba(23,185,120,0.2)' : 'rgba(239,74,91,0.2)';
+            badge.style.color = isOnline ? 'var(--green)' : 'var(--red)';
+        }
+        offlineOverlay.style.display = isOnline ? 'none' : 'flex';
+        toggleControls(!isOnline);
+    }
+
+    async function ensureBackendUp() {
+        const now = Date.now();
+        if (backendState.online && now - backendState.lastChecked < 10000) {
+            return true;
+        }
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 5000);
+        try {
+            const res = await fetch('/api/health', {headers: {Accept: 'application/json'}, signal: controller.signal});
+            backendState.lastChecked = Date.now();
+            if (!res.ok) throw new Error('Health check failed');
+            updateBackendUi(true);
+            return true;
+        } catch (err) {
+            updateBackendUi(false);
+            if (!window.location.pathname.includes('/error/500')) {
+                window.location.replace('/error/500.html');
+            }
+            throw new Error('Backend unreachable');
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    async function guardedFetch(path, options = {}) {
+        await ensureBackendUp();
+        try {
+            const res = await fetch(path, options);
+            updateBackendUi(true);
+            return res;
+        } catch (err) {
+            updateBackendUi(false);
+            throw err;
+        }
+    }
+
+    document.getElementById('retryBackendBtn').addEventListener('click', async () => {
+        try {
+            await ensureBackendUp();
+            toast('Online', 'Backend connection restored', 'success');
+        } catch (e) {
+            toast('Still offline', 'Backend is not reachable yet', 'error');
+        }
+    });
+
+
+    function navigate(page) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById('app-shell').classList.remove('active');
+
+        if (['dashboard', 'customers', 'cards', 'transactions', 'organizations', 'categories', 'playground', 'session'].includes(page)) {
+            document.getElementById('app-shell').classList.add('active');
+            appNav(page);
+        } else {
+            const el = document.getElementById('page-' + page);
+            if (el) el.classList.add('active');
+        }
+    }
+
+    function appNav(page) {
+        state.currentAppPage = page;
+        document.querySelectorAll('.app-page').forEach(p => p.style.display = 'none');
+        const target = document.getElementById('app-' + page);
+        if (target) target.style.display = 'block';
+
+        document.querySelectorAll('.nav-item').forEach(n => {
+            n.classList.toggle('active', n.dataset.page === page);
+        });
+
+        const titles = {
+            dashboard: 'Dashboard', customers: 'Customers', cards: 'Cards',
+            transactions: 'Transactions', organizations: 'Organizations',
+            categories: 'Categories', playground: 'API Playground', session: 'Session & Tokens'
+        };
+        document.getElementById('topbarTitle').textContent = titles[page] || page;
+        document.getElementById('topbarCrumb').textContent = 'NovaPay / ' + (titles[page] || page);
+
+        if (page === 'session') syncSessionPage();
+    }
+
+
+    async function fetchProfile() {
+        if (!state.accessToken) return;
+        try {
+            const res = await guardedFetch('/api/profile/me', {
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': 'Bearer ' + state.accessToken
+                }
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Failed to load profile');
+            state.user = {
+                firstName: data.firstName || '',
+                lastName: data.lastName || '',
+                email: data.email || '',
+                role: data.role || ''
+            };
+            localStorage.setItem('novapay_user', JSON.stringify(state.user));
+            applyUserProfile(state.user);
+        } catch (err) {
+            toast('Profile', err.message, 'error');
+        }
+    }
+
+
+    async function handleLogin(e) {
+        e.preventDefault();
+        const email = (document.getElementById('loginEmail') || document.getElementById('sessLoginEmail')).value;
+        const password = (document.getElementById('loginPassword') || document.getElementById('sessLoginPassword')).value;
+
+        try {
+            const res = await guardedFetch('/api/auth/login', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({email, password})
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Login failed');
+
+            state.accessToken = data.accessToken || data.token || '';
+            state.refreshToken = data.refreshToken || '';
+            localStorage.setItem('novapay_token', state.accessToken);
+            localStorage.setItem('novapay_refresh', state.refreshToken);
+
+            await fetchProfile();
+            toast('Signed in', 'Welcome back!', 'success');
+            syncAuthUI();
+            navigate('dashboard');
+        } catch (err) {
+            toast('Login failed', err.message, 'error');
+        }
+    }
+
+    async function handleRegister(e) {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        const body = Object.fromEntries(fd.entries());
+        if (body.password !== body.confirmPassword) {
+            toast('Error', 'Passwords do not match', 'error');
+            return;
+        }
+        try {
+            const res = await guardedFetch('/api/auth/register', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(body)
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Registration failed');
+            toast('Account created', 'You can now sign in', 'success');
+            navigate('login');
+        } catch (err) {
+            toast('Registration failed', err.message, 'error');
+        }
+    }
+
+    async function refreshToken() {
+        if (!state.refreshToken) {
+            toast('No refresh token', 'Please sign in first', 'error');
+            return;
+        }
+        try {
+            const res = await guardedFetch('/api/auth/refresh-token', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({refreshToken: state.refreshToken})
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Refresh failed');
+            state.accessToken = data.accessToken || data.token || state.accessToken;
+            state.refreshToken = data.refreshToken || state.refreshToken;
+            if (data.firstName || data.lastName || data.email || data.role) {
+                state.user = {
+                    firstName: data.firstName || (state.user && state.user.firstName) || '',
+                    lastName: data.lastName || (state.user && state.user.lastName) || '',
+                    email: data.email || (state.user && state.user.email) || '',
+                    role: data.role || (state.user && state.user.role) || ''
+                };
+                localStorage.setItem('novapay_user', JSON.stringify(state.user));
+                applyUserProfile(state.user);
+            }
+            localStorage.setItem('novapay_token', state.accessToken);
+            localStorage.setItem('novapay_refresh', state.refreshToken);
+            await fetchProfile();
+            toast('Token refreshed', 'Access token updated', 'success');
+            syncSessionPage();
+        } catch (err) {
+            toast('Refresh failed', err.message, 'error');
+        }
+    }
+
+    function handleLogout() {
+        closeProfileMenu();
+        state.accessToken = '';
+        state.refreshToken = '';
+        state.user = null;
+        localStorage.removeItem('novapay_token');
+        localStorage.removeItem('novapay_refresh');
+        localStorage.removeItem('novapay_user');
+        applyUserProfile(null);
+        toast('Signed out', 'Session cleared', 'info');
+        navigate('login');
+    }
+
+    function syncAuthUI() {
+        const auth = !!state.accessToken;
+        document.getElementById('authStatus').textContent = auth ? 'Authenticated' : 'Not authed';
+        document.getElementById('authStatus').style.background = auth ? 'var(--green-soft)' : 'var(--red-soft)';
+        document.getElementById('authStatus').style.color = auth ? 'var(--green)' : 'var(--red)';
+        applyUserProfile(state.user);
+    }
+
+    function syncSessionPage() {
+        const at = document.getElementById('sessionAccessToken');
+        const rt = document.getElementById('sessionRefreshToken');
+        if (at) at.value = state.accessToken || '';
+        if (rt) rt.value = state.refreshToken || '';
+        const tp = document.getElementById('tokenPresent');
+        const rp = document.getElementById('refreshPresent');
+        if (tp) {
+            tp.textContent = state.accessToken ? 'Yes' : 'No';
+            tp.className = 'chip ' + (state.accessToken ? 'chip-green' : 'chip-gray');
+        }
+        if (rp) {
+            rp.textContent = state.refreshToken ? 'Yes' : 'No';
+            rp.className = 'chip ' + (state.refreshToken ? 'chip-green' : 'chip-gray');
+        }
+    }
+
+
+    async function apiCall(method, path, body, withAuth = true) {
+        const headers = {'Content-Type': 'application/json'};
+        if (withAuth && state.accessToken) headers['Authorization'] = 'Bearer ' + state.accessToken;
+        const opts = {method, headers};
+        if (body && method !== 'GET') opts.body = JSON.stringify(body);
+        const res = await guardedFetch(path, opts);
+        const data = await res.json().catch(() => ({error: 'Non-JSON response'}));
+        return {ok: res.ok, status: res.status, data};
+    }
+
+
+    async function fetchCustomers() {
+        const page = document.getElementById('custPage').value;
+        const size = document.getElementById('custSize').value;
+        try {
+            const {ok, data} = await apiCall('GET', `/api/customers?page=${page}&size=${size}`);
+            const rows = Array.isArray(data) ? data : (data.content || data.data || []);
+            renderCustomersTable(rows);
+            state.customersData = rows;
+            toast('Loaded', `${rows.length} customers`, 'success');
+        } catch (e) {
+            toast('Error', e.message, 'error');
+            renderCustomersMock();
+        }
+    }
+
+    async function fetchCustomerById() {
+        const id = document.getElementById('custIdInput').value;
+        if (!id) {
+            toast('Missing', 'Enter a customer ID', 'error');
+            return;
+        }
+        try {
+            const {ok, data} = await apiCall('GET', `/api/customers/${id}`);
+            renderCustomersTable([data]);
+        } catch (e) {
+            toast('Error', e.message, 'error');
+        }
+    }
+
+    function renderCustomersMock() {
+        const mock = [
+            {
+                id: 1,
+                firstName: 'Amir',
+                lastName: 'Karimov',
+                email: 'amir@gmail.com',
+                pnfl: '12345678901234',
+                birthDate: '1990-05-15'
+            },
+            {
+                id: 2,
+                firstName: 'Zilola',
+                lastName: 'Rahimova',
+                email: 'zilola@yahoo.com',
+                pnfl: '98765432109876',
+                birthDate: '1995-08-22'
+            },
+            {
+                id: 3,
+                firstName: 'Bobur',
+                lastName: 'Toshmatov',
+                email: 'bobur@gmail.com',
+                pnfl: '11223344556677',
+                birthDate: '1988-03-10'
+            },
+            {
+                id: 4,
+                firstName: 'Nodira',
+                lastName: 'Yusupova',
+                email: 'nodira@gmail.com',
+                pnfl: '99887766554433',
+                birthDate: '2000-12-01'
+            },
+        ];
+        state.customersData = mock;
+        renderCustomersTable(mock);
+    }
+
+    function renderCustomersTable(rows) {
+        const tb = document.getElementById('customersTable');
+        if (!rows.length) {
+            tb.innerHTML = '<tr><td colspan="6"><div class="empty"><div class="empty-icon">👥</div><h3>No customers found</h3></div></td></tr>';
+            return;
+        }
+        tb.innerHTML = rows.map(c => `
+    <tr>
+      <td><span class="chip chip-blue">#${c.id || '—'}</span></td>
+      <td><div style="display:flex;align-items:center;gap:8px">
+        <div class="avatar-sm">${((c.firstName || '?')[0] + (c.lastName || '?')[0]).toUpperCase()}</div>
+        ${c.firstName || ''} ${c.lastName || ''}
+      </div></td>
+      <td>${c.email || '—'}</td>
+      <td class="mono">${c.pnfl || '—'}</td>
+      <td>${c.birthDate || '—'}</td>
+      <td>
+        <button class="btn btn-ghost btn-sm" onclick="viewCustomerCards(${c.id})">💳 Cards</button>
+      </td>
+    </tr>
+  `).join('');
+    }
+
+    function viewCustomerCards(id) {
+        appNav('cards');
+        document.getElementById('cardCustId').value = id;
+        fetchCardsByCustomer();
+    }
+
+    function filterCustomers(q) {
+        const rows = state.customersData.filter(c =>
+            (c.firstName + ' ' + c.lastName + c.email).toLowerCase().includes(q.toLowerCase())
+        );
+        renderCustomersTable(rows);
+    }
+
+
+    async function fetchCardsByCustomer() {
+        const id = document.getElementById('cardCustId').value;
+        if (!id) {
+            toast('Missing', 'Enter a customer ID', 'error');
+            return;
+        }
+        try {
+            const {ok, data} = await apiCall('GET', `/api/cards/customer/${id}`);
+            const cards = Array.isArray(data) ? data : (data.content || data.data || []);
+            renderCardsVisual(cards);
+            toast('Loaded', `${cards.length} card(s)`, 'success');
+        } catch (e) {
+            toast('Error', e.message, 'error');
+            renderCardsVisual(mockCards(id));
+        }
+    }
+
+    function mockCards(custId) {
+        return [
+            {
+                id: 1,
+                cardNumber: '4716 •••• •••• 8821',
+                holder: 'AMIR KARIMOV',
+                expiry: '12/28',
+                status: 'ACTIVE',
+                balance: 48210
+            },
+            {
+                id: 2,
+                cardNumber: '5280 •••• •••• 6622',
+                holder: 'AMIR KARIMOV',
+                expiry: '06/26',
+                status: 'BLOCKED',
+                balance: 1200
+            },
+        ];
+    }
+
+    function renderCardsVisual(cards) {
+        const el = document.getElementById('cardsVisual');
+        if (!cards.length) {
+            el.innerHTML = '<div class="empty"><div class="empty-icon">💳</div><h3>No cards found</h3></div>';
+            return;
+        }
+        el.innerHTML = cards.map(c => `
+    <div class="bank-card">
+      <div class="bank-card-chip"></div>
+      <div class="bank-card-label">Virtual Card · ID #${c.id || '—'}</div>
+      <div class="bank-card-number">${c.cardNumber || '•••• •••• •••• ••••'}</div>
+      <div class="bank-card-row">
+        <div>
+          <div class="bank-card-holder">${c.holder || c.holderName || 'CARD HOLDER'}</div>
+          <div style="font-size:11px;opacity:0.5;margin-top:2px">${c.status || 'ACTIVE'}</div>
+        </div>
+        <div class="bank-card-meta">
+          <div>Expires</div>
+          <div style="font-weight:700">${c.expiry || c.expiryDate || '—'}</div>
+          ${c.balance !== undefined ? `<div style="margin-top:4px;font-weight:700;font-size:0.95rem">$${Number(c.balance).toLocaleString()}</div>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+    }
+
+    async function fetchTransactionsByCard() {
+        const id = document.getElementById('txCardId').value;
+        if (!id) {
+            toast('Missing', 'Enter a card ID', 'error');
+            return;
+        }
+        try {
+            const {ok, data} = await apiCall('GET', `/api/transactions/card/${id}`);
+            const txns = Array.isArray(data) ? data : (data.content || data.data || []);
+            renderCardTxTable(txns);
+            toast('Loaded', `${txns.length} transaction(s)`, 'success');
+        } catch (e) {
+            toast('Error', e.message, 'error');
+            renderCardTxTable(mockTxns(id));
+        }
+    }
+
+    function mockTxns(cardId) {
+        return [
+            {id: 4821, amount: 142.50, date: '2026-03-05', status: 'COMPLETED'},
+            {id: 4820, amount: 89.99, date: '2026-03-04', status: 'COMPLETED'},
+            {id: 4819, amount: 1200.00, date: '2026-03-04', status: 'PENDING'},
+            {id: 4818, amount: 23.40, date: '2026-03-03', status: 'COMPLETED'},
+        ];
+    }
+
+    function renderCardTxTable(txns) {
+        const tb = document.getElementById('cardTxTable');
+        if (!txns.length) {
+            tb.innerHTML = '<tr><td colspan="4"><div class="empty" style="padding:28px 0"><div class="empty-icon">📑</div><h3>No transactions</h3></div></td></tr>';
+            return;
+        }
+        tb.innerHTML = txns.map(t => `
+    <tr>
+      <td>#${t.id || '—'}</td>
+      <td><strong>$${Number(t.amount || 0).toLocaleString(undefined, {minimumFractionDigits: 2})}</strong></td>
+      <td>${t.date || t.createdAt || '—'}</td>
+      <td>${statusChip(t.status)}</td>
+    </tr>
+  `).join('');
+    }
+
+
+    async function fetchAllTransactions() {
+        const id = document.getElementById('allTxCardId').value;
+        if (!id) {
+            toast('Missing', 'Enter a card ID', 'error');
+            return;
+        }
+        try {
+            const {ok, data} = await apiCall('GET', `/api/transactions/card/${id}`);
+            const txns = Array.isArray(data) ? data : (data.content || data.data || []);
+            state.transactionsData = txns;
+            renderTxTable(txns);
+            toast('Loaded', `${txns.length} transaction(s)`, 'success');
+        } catch (e) {
+            toast('Error', e.message, 'error');
+            const mock = mockTxns(id).concat([
+                {
+                    id: 4817,
+                    amount: 560.00,
+                    date: '2026-03-03',
+                    status: 'FAILED',
+                    cardId: id,
+                    description: 'POS Purchase'
+                },
+                {
+                    id: 4816,
+                    amount: 34.99,
+                    date: '2026-03-02',
+                    status: 'COMPLETED',
+                    cardId: id,
+                    description: 'Online purchase'
+                },
+            ]);
+            state.transactionsData = mock;
+            renderTxTable(mock);
+        }
+    }
+
+    function renderTxTable(txns) {
+        const tb = document.getElementById('txTable');
+        if (!txns.length) {
+            tb.innerHTML = '<tr><td colspan="6"><div class="empty"><div class="empty-icon">📑</div><h3>No transactions</h3></div></td></tr>';
+            return;
+        }
+        tb.innerHTML = txns.map(t => `
+    <tr>
+      <td><span class="chip chip-blue">#${t.id || '—'}</span></td>
+      <td><strong>$${Number(t.amount || 0).toLocaleString(undefined, {minimumFractionDigits: 2})}</strong></td>
+      <td class="mono">${t.cardId || '—'}</td>
+      <td>${t.date || t.createdAt || '—'}</td>
+      <td>${statusChip(t.status)}</td>
+      <td>${t.description || t.merchant || '—'}</td>
+    </tr>
+  `).join('');
+    }
+
+    function filterTransactions(q) {
+        const rows = state.transactionsData.filter(t =>
+            String(t.id || '').includes(q) || String(t.amount || '').includes(q) || (t.status || '').toLowerCase().includes(q.toLowerCase())
+        );
+        renderTxTable(rows);
+    }
+
+    function statusChip(status) {
+        const s = (status || '').toUpperCase();
+        const map = {
+            'COMPLETED': 'chip-green', 'ACTIVE': 'chip-green', 'SUCCESS': 'chip-green',
+            'PENDING': 'chip-amber', 'PROCESSING': 'chip-amber',
+            'FAILED': 'chip-red', 'BLOCKED': 'chip-red', 'DECLINED': 'chip-red',
+            'INACTIVE': 'chip-gray', 'CANCELLED': 'chip-gray',
+        };
+        const cls = map[s] || 'chip-gray';
+        return `<span class="chip ${cls}">${s || '—'}</span>`;
+    }
+
+
+    async function fetchOrganizations() {
+        const page = document.getElementById('orgPage').value;
+        const size = document.getElementById('orgSize').value;
+        try {
+            const {ok, data} = await apiCall('GET', `/api/organizations?page=${page}&size=${size}`);
+            const rows = Array.isArray(data) ? data : (data.content || data.data || []);
+            state.orgsData = rows;
+            renderOrgsTable(rows);
+            toast('Loaded', `${rows.length} organization(s)`, 'success');
+        } catch (e) {
+            toast('Error', e.message, 'error');
+            const mock = [
+                {id: 1, name: 'TechCorp LLC', category: 'Technology', status: 'ACTIVE'},
+                {id: 2, name: 'FoodMart Inc', category: 'Retail', status: 'ACTIVE'},
+                {id: 3, name: 'HealthPlus', category: 'Healthcare', status: 'INACTIVE'},
+                {id: 4, name: 'AutoParts Uz', category: 'Automotive', status: 'ACTIVE'},
+            ];
+            state.orgsData = mock;
+            renderOrgsTable(mock);
+        }
+    }
+
+    function renderOrgsTable(rows) {
+        const tb = document.getElementById('orgsTable');
+        if (!rows.length) {
+            tb.innerHTML = '<tr><td colspan="5"><div class="empty"><div class="empty-icon">🏢</div><h3>No organizations</h3></div></td></tr>';
+            return;
+        }
+        tb.innerHTML = rows.map(o => `
+    <tr>
+      <td><span class="chip chip-blue">#${o.id || '—'}</span></td>
+      <td>${o.name || '—'}</td>
+      <td>${o.category || o.categoryName || '—'}</td>
+      <td>${statusChip(o.status)}</td>
+      <td><button class="btn btn-ghost btn-sm">View</button></td>
+    </tr>
+  `).join('');
+    }
+
+    function filterOrgs(q) {
+        const rows = state.orgsData.filter(o =>
+            (o.name || '').toLowerCase().includes(q.toLowerCase())
+        );
+        renderOrgsTable(rows);
+    }
+
+
+    async function fetchCategories() {
+        const page = document.getElementById('catPage').value;
+        const size = document.getElementById('catSize').value;
+        try {
+            const {ok, data} = await apiCall('GET', `/api/org-categories?page=${page}&size=${size}`);
+            const rows = Array.isArray(data) ? data : (data.content || data.data || []);
+            renderCatsTable(rows);
+            toast('Loaded', `${rows.length} categories`, 'success');
+        } catch (e) {
+            toast('Error', e.message, 'error');
+            renderCatsTable([
+                {id: 1, name: 'Technology', description: 'Software and tech companies', count: 12},
+                {id: 2, name: 'Retail', description: 'Consumer goods and retail', count: 28},
+                {id: 3, name: 'Healthcare', description: 'Medical and health services', count: 7},
+                {id: 4, name: 'Automotive', description: 'Cars and auto services', count: 4},
+                {id: 5, name: 'Food & Beverage', description: 'Restaurants and F&B', count: 19},
+            ]);
+        }
+    }
+
+    function renderCatsTable(rows) {
+        const tb = document.getElementById('catsTable');
+        if (!rows.length) {
+            tb.innerHTML = '<tr><td colspan="4"><div class="empty"><div class="empty-icon">🗂️</div><h3>No categories</h3></div></td></tr>';
+            return;
+        }
+        tb.innerHTML = rows.map(c => `
+    <tr>
+      <td><span class="chip chip-purple">#${c.id || '—'}</span></td>
+      <td>${c.name || '—'}</td>
+      <td>${c.description || '—'}</td>
+      <td><span class="chip chip-gray">${c.count || 0} orgs</span></td>
+    </tr>
+  `).join('');
+    }
+
+
+    async function sendPlaygroundRequest(e) {
+        e.preventDefault();
+        const method = document.getElementById('pgMethod').value;
+        const path = document.getElementById('pgPath').value;
+        const bodyStr = document.getElementById('pgBody').value;
+        const withAuth = document.getElementById('pgAuth').checked;
+        const statusEl = document.getElementById('pgStatus');
+        const output = document.getElementById('pgOutput');
+
+        let body = null;
+        if (bodyStr.trim()) {
+            try {
+                body = JSON.parse(bodyStr);
+            } catch {
+                toast('JSON Error', 'Invalid request body JSON', 'error');
+                return;
+            }
+        }
+
+        output.textContent = '// Sending request…';
+        statusEl.className = 'status-badge idle';
+        statusEl.textContent = '...';
+
+        try {
+            const headers = {'Content-Type': 'application/json'};
+            if (withAuth && state.accessToken) headers['Authorization'] = 'Bearer ' + state.accessToken;
+            const opts = {method, headers};
+            if (body && method !== 'GET') opts.body = JSON.stringify(body);
+
+            const res = await guardedFetch(path, opts);
+            const text = await res.text();
+            let pretty;
+            try {
+                pretty = JSON.stringify(JSON.parse(text), null, 2);
+            } catch {
+                pretty = text;
+            }
+
+            output.textContent = `// ${method} ${path}\n// Status: ${res.status} ${res.statusText}\n\n${pretty}`;
+            statusEl.className = `status-badge ${res.ok ? 'ok' : 'err'}`;
+            statusEl.textContent = `${res.status} ${res.statusText}`;
+        } catch (err) {
+            output.textContent = `// Error\n\n${err.message}`;
+            statusEl.className = 'status-badge err';
+            statusEl.textContent = 'Error';
+            toast('Request failed', err.message, 'error');
+        }
+    }
+
+    function setPreset(method, path) {
+        document.getElementById('pgMethod').value = method;
+        document.getElementById('pgPath').value = path;
+        document.getElementById('pgBody').value = '';
+    }
+
+    function clearPlayground() {
+        document.getElementById('pgPath').value = '';
+        document.getElementById('pgBody').value = '';
+        document.getElementById('pgOutput').textContent = '// Response will appear here after you send a request.';
+        document.getElementById('pgStatus').className = 'status-badge idle';
+        document.getElementById('pgStatus').textContent = 'Ready';
+    }
+
+
+    function toast(title, msg, type = 'info') {
+        const host = document.getElementById('toastHost');
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.innerHTML = `<div class="toast-title">${title}</div><div class="toast-msg">${msg}</div>`;
+        host.appendChild(el);
+        setTimeout(() => el.remove(), 4000);
+    }
+
+
+    (async function init() {
+        try {
+            await ensureBackendUp();
+        } catch (_) {
+            toast('Offline', 'Backend not reachable. Retry after starting the server.', 'error');
+            return;
+        }
+
+        if (state.accessToken) {
+            await fetchProfile();
+            syncAuthUI();
+            navigate('dashboard');
+            return;
+        }
+
+        syncAuthUI();
+        navigate('dashboard');
+    })();
+</script>
+</body>
+</html>
+

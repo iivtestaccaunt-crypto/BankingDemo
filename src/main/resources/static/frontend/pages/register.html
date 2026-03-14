@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account - NovaPay</title>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        .auth-shell {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 460px;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            padding: 36px;
+        }
+
+        .auth-card h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.9rem;
+            margin-bottom: 8px;
+        }
+
+        .auth-card p {
+            color: var(--text-2);
+            margin-bottom: 20px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns:1fr 1fr;
+            gap: 12px;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .field label {
+            font-size: 0.9rem;
+            color: var(--text-2);
+        }
+
+        .field input {
+            padding: 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-mid);
+            font-size: 0.95rem;
+        }
+
+        .btn {
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: none;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(68, 115, 245, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-dk);
+        }
+
+        .link {
+            color: var(--blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .link:hover {
+            text-decoration: underline;
+        }
+
+        .error {
+            color: var(--red);
+            margin-top: 10px;
+            min-height: 20px;
+        }
+
+        .home-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            color: var(--text);
+        }
+
+        .home-logo .mark {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--blue), #6a9bff);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            box-shadow: 0 3px 10px rgba(68, 115, 245, 0.3);
+        }
+    </style>
+</head>
+<body class="auth-shell">
+<div class="auth-card">
+    <div class="home-logo" style="margin-bottom:12px">
+        <div class="mark">N</div>
+        NovaPay
+    </div>
+    <h1>Create account</h1>
+    <p>Sign up to access the dashboard.</p>
+    <form id="registerForm">
+        <div class="grid">
+            <div class="field">
+                <label>First name</label>
+                <input id="firstName" required>
+            </div>
+            <div class="field">
+                <label>Last name</label>
+                <input id="lastName" required>
+            </div>
+        </div>
+        <div class="field">
+            <label>Email</label>
+            <input id="email" type="email" required>
+        </div>
+        <div class="field">
+            <label>Password</label>
+            <input id="password" type="password" required>
+        </div>
+        <div class="field">
+            <label>Confirm password</label>
+            <input id="confirmPassword" type="password" required>
+        </div>
+        <div class="actions" style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+            <a class="link" href="./login.html">Already have an account?</a>
+            <button class="btn btn-primary" type="submit">Sign up</button>
+        </div>
+        <div class="error" id="registerError"></div>
+    </form>
+    <p style="margin-top:14px"><a class="link" href="../index.html">← Back to home</a></p>
+</div>
+
+<script>
+    const regError = document.getElementById('registerError');
+    document.getElementById('registerForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        regError.textContent = '';
+        const payload = {
+            firstName: document.getElementById('firstName').value,
+            lastName: document.getElementById('lastName').value,
+            email: document.getElementById('email').value,
+            password: document.getElementById('password').value,
+            confirmPassword: document.getElementById('confirmPassword').value
+        };
+        try {
+            const res = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.message || 'Registration failed');
+            window.location.href = './login.html';
+        } catch (err) {
+            regError.textContent = err.message;
+        }
+    });
+</script>
+</body>
+</html>
