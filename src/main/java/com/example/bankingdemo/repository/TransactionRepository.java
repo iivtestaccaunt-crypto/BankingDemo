@@ -12,7 +12,6 @@ import java.time.LocalDateTime;
 
 public interface TransactionRepository extends JpaRepository<Transaction, Long> {
 
-    // Default JPA methods
     Page<Transaction> findByCardId(Long cardId, Pageable pageable);
 
     Page<Transaction> findByCardIdAndTransactionType(

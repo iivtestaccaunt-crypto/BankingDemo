@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NovaPay — Home</title>
+    <link rel="stylesheet" href="./styles.css">
+    <style>
+        .home-shell {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            background: var(--bg);
+        }
+
+        .home-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 22px 48px;
+            background: #fff;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .home-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: var(--text);
+        }
+
+        .home-logo .mark {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--blue), #6a9bff);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(68, 115, 245, 0.35);
+        }
+
+        .home-links {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .home-links a {
+            padding: 10px 14px;
+            border-radius: 10px;
+            text-decoration: none;
+            color: var(--text-2);
+            font-weight: 600;
+        }
+
+        .home-links a:hover {
+            color: var(--text);
+        }
+
+        .btn-ghost {
+            border: 1px solid var(--border-mid);
+            background: #fff;
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: #fff;
+            border: none;
+            box-shadow: 0 4px 16px rgba(68, 115, 245, 0.35);
+        }
+
+        .btn-primary:hover {
+            background: var(--blue-dk);
+        }
+
+        .hero {
+            flex: 1;
+            display: grid;
+            grid-template-columns:1.1fr 0.9fr;
+            gap: 48px;
+            align-items: center;
+            padding: 80px 48px;
+        }
+
+        .hero h1 {
+            font-family: 'Instrument Serif', serif;
+            font-size: clamp(2.4rem, 4vw, 3.6rem);
+            line-height: 1.1;
+            color: var(--text);
+        }
+
+        .hero p {
+            color: var(--text-2);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin: 18px 0 26px;
+        }
+
+        .cta {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow-md);
+            padding: 24px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+            padding: 0 48px 60px;
+        }
+
+        .feature-grid .card h3 {
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .feature-grid .card p {
+            color: var(--text-2);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            padding: 22px 48px;
+            border-top: 1px solid var(--border);
+            background: #fff;
+            color: var(--text-3);
+        }
+
+        @media (max-width: 900px) {
+            .hero {
+                grid-template-columns:1fr;
+                padding: 48px 24px;
+            }
+
+            .home-nav {
+                padding: 18px 20px;
+            }
+
+            .feature-grid {
+                padding: 0 20px 40px;
+            }
+        }
+    </style>
+</head>
+<body class="home-shell">
+<header class="home-nav">
+    <div class="home-logo">
+        <div class="mark">N</div>
+        NovaPay
+    </div>
+    <div class="home-links">
+        <a href="#features">Features</a>
+        <a class="btn-ghost" href="./pages/login.html">Sign in</a>
+        <a class="btn-primary" href="./pages/register.html">Create account</a>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div>
+            <div class="hero-badge">Live banking demo</div>
+            <h1>Modern banking stack with auth, customers, cards, and reporting.</h1>
+            <p>Start from the home page, then jump into the dedicated login, registration, and dashboard pages we split
+                for you.</p>
+            <div class="cta">
+                <a class="btn-primary" href="./pages/login.html"
+                   style="padding:12px 22px;border-radius:10px;text-decoration:none;">Go to Login</a>
+                <a class="btn-ghost" href="./pages/app.html"
+                   style="padding:12px 22px;border-radius:10px;text-decoration:none;">Open Dashboard</a>
+            </div>
+        </div>
+        <div class="card">
+            <h3 style="margin-bottom:10px;">What’s inside</h3>
+            <ul style="color:var(--text-2);line-height:1.7;margin-left:18px;">
+                <li>JWT auth with refresh tokens</li>
+                <li>Customer, card, transaction flows</li>
+                <li>API playground and token viewer</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="features" class="feature-grid">
+        <div class="card">
+            <h3>Authentication</h3>
+            <p>Role-based JWT login with refresh and logout. Separate login and registration pages now live under <code>/frontend/pages/</code>.
+            </p>
+        </div>
+        <div class="card">
+            <h3>Banking Ops</h3>
+            <p>Manage customers, cards, and transactions from the dashboard page.</p>
+        </div>
+        <div class="card">
+            <h3>API Playground</h3>
+            <p>Send authenticated or anonymous calls to any endpoint with a built-in console.</p>
+        </div>
+    </section>
+</main>
+
+<footer>© 2026 NovaPay demo. Home page only; other flows live in separate files.</footer>
+</body>
+</html>

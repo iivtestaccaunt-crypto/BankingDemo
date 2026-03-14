@@ -20,5 +20,5 @@ public interface CardService {
 
     void deleteCard(Long id);
 
-    Cards getCardEntityById(Long id); // For internal use
+    Cards getCardEntityById(Long id);
 }

@@ -60,12 +60,12 @@ public class UserDto {
     private boolean enabled;
 
     @NotNull(message = "Role is required")
-    private String role; // "USER", "TILLER", "ADMIN"
+    private String role;
 
     private LocalDateTime createdAt;
 
     private LocalDateTime updatedAt;
 
     @JsonIgnore
-    private LocalDateTime deletedAt; // soft delete
+    private LocalDateTime deletedAt;
 }

@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/users")
-@Tag(name = "Users", description = "User management (admin / tiller)")
+@Tag(name = "Users", description = "User management (admin only)")
 public class UserController {
 
     @Autowired
@@ -45,7 +45,7 @@ public class UserController {
     }
 
     @PutMapping("/{id}")
-    @Operation(summary = "Update user details (admin/tiller)")
+    @Operation(summary = "Update user details (admin only)")
     @ApiResponse(responseCode = "200", description = "User updated")
     public ResponseEntity<UserDto> updateUser(
             @PathVariable Long id,

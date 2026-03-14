@@ -15,8 +15,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-// ✅ FIXED: removed all org.apache.kafka.common.errors.ResourceNotFoundException imports
-// Replaced with jakarta.persistence.EntityNotFoundException
 @Service
 public class CardServiceImpl implements CardService {
 
@@ -66,7 +64,6 @@ public class CardServiceImpl implements CardService {
     @Transactional(readOnly = true)
     @Override
     public Page<CardDto> getCardsByCustomerId(Long customerId, Pageable pageable) {
-        // ✅ FIXED: was returning ALL cards (findAll), ignoring customerId completely
         return cardRepository.findByCustomerId_Id(customerId, pageable)
                 .map(cardMapper::toDto);
     }

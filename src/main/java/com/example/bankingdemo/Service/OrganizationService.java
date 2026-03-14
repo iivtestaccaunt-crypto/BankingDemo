@@ -19,5 +19,5 @@ public interface OrganizationService {
 
     void deleteOrganization(Long id);
 
-    Organizations getOrganizationEntityById(Long id); // For internal use
+    Organizations getOrganizationEntityById(Long id);
 }

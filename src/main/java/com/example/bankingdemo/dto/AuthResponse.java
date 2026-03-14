@@ -11,9 +11,11 @@ public class AuthResponse {
     private String refreshToken;
     private Long userId;
     private String role;
+    private String firstName;
+    private String lastName;
+    private String email;
     private String message;
 
-    // Constructor for error/success messages (no token yet)
     public AuthResponse(String message) {
         this.message = message;
         this.token = null;

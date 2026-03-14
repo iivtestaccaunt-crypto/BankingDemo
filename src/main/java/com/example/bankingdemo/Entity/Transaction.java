@@ -21,7 +21,7 @@ public class Transaction extends BaseEntity {
     private Cards card;
 
     @Column(name = "transaction_type", nullable = false)
-    private String transactionType; // DEBIT / CREDIT
+    private String transactionType;
 
     @Column(nullable = false)
     private BigDecimal amount;

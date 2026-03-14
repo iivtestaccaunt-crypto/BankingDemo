@@ -26,6 +26,5 @@ public interface AccountService {
 
     AccountDto transfer(Long fromAccountId, Long toAccountId, BigDecimal amount);
 
-    Account getAccountEntityById(Long id); // For internal service use
+    Account getAccountEntityById(Long id);
 }
-

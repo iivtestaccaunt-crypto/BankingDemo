@@ -51,7 +51,7 @@ public class User extends BaseEntity implements UserDetails {
 
     @Override
     public String getUsername() {
-        return email; // or pnfl, depending on login method
+        return email;
     }
 
     @Override

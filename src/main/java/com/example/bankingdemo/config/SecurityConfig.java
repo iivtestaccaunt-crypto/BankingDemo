@@ -32,12 +32,16 @@ public class  SecurityConfig {
         http
                 .csrf(AbstractHttpConfigurer::disable)
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/api/auth/**", "/swagger-ui/**", "/v3/api-docs/**", "/actuator/**").permitAll()
-                        .requestMatchers("/api/users/**").hasAnyRole("ADMIN", "TILLER")
+                        .requestMatchers("/", "/frontend/**").permitAll()
+                        .requestMatchers("/api/auth/register", "/api/auth/login", "/api/auth/refresh-token").permitAll()
+                        .requestMatchers("/api/health").permitAll()
+                        .requestMatchers("/swagger-ui/**", "/v3/api-docs/**", "/actuator/**").hasRole("ADMIN")
+                        .requestMatchers("/api/profile/**").authenticated()
+                        .requestMatchers("/api/users/**").hasRole("ADMIN")
                         .requestMatchers("/api/customers/**", "/api/accounts/**", "/api/cards/**", "/api/transactions/**")
-                        .hasAnyRole("USER", "TILLER", "ADMIN")
+                        .hasAnyRole("USER", "ADMIN")
                         .requestMatchers("/api/organizations/**", "/api/org-categories/**")
-                        .hasAnyRole("TILLER", "ADMIN")
+                        .hasRole("ADMIN")
                         .anyRequest().authenticated()
                 )
                 .sessionManagement(sess -> sess

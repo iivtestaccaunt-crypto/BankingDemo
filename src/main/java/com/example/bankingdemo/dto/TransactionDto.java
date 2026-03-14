@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 public class TransactionDto {
     private Long id;
     private Long cardId;
-    private String transactionType; // DEBIT / CREDIT
+    private String transactionType;
     private BigDecimal amount;
     private BigDecimal balanceBefore;
     private BigDecimal balanceAfter;

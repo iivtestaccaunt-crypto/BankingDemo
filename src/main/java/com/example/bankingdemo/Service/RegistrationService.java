@@ -10,9 +10,11 @@ import com.example.bankingdemo.dto.RegisterRequest;
 import com.example.bankingdemo.enums.Role;
 import com.example.bankingdemo.repository.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.math.BigDecimal;
 
@@ -34,8 +36,6 @@ public class RegistrationService {
     @Autowired
     private AccountService accountService;
 
-    // ✅ FIXED: was creating new BCryptPasswordEncoder() directly — must inject the @Bean
-    // to avoid using a different instance than Spring Security uses for auth
     @Autowired
     private PasswordEncoder passwordEncoder;
 
@@ -45,23 +45,23 @@ public class RegistrationService {
     @Transactional
     public AuthResponse register(RegisterRequest req) {
         if (userRepository.existsByEmail(req.getEmail())) {
-            return new AuthResponse("User with this email already registered");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "User with this email already registered");
         }
 
         if (userRepository.existsByPnfl(req.getPnfl())) {
-            return new AuthResponse("User with this PNFL already registered");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "User with this PNFL already registered");
         }
 
         if (!req.getPnfl().matches("^[0-9]{14}$")) {
-            return new AuthResponse("PNFL must contain exactly and only 14 digits");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "PNFL must contain exactly and only 14 digits");
         }
 
         if (!req.getEmail().matches("^[A-Za-z0-9._%+-]+@(gmail|yahoo)\\.com$")) {
-            return new AuthResponse("Only Gmail or Yahoo emails are allowed");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only Gmail or Yahoo emails are allowed");
         }
 
         if (!req.getPassword().equals(req.getConfirmPassword())) {
-            return new AuthResponse("Passwords do not match");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Passwords do not match");
         }
 
         User user = new User();
@@ -77,10 +77,8 @@ public class RegistrationService {
 
         user = userRepository.save(user);
 
-        // Create associated customer + account
         createAssociatedCustomer(user);
 
-        // Generate verification token and send email
         String token = jwtService.generateToken(user);
         emailService.sendEmailVerification(req.getEmail(), token);
 

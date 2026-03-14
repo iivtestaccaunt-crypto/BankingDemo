@@ -19,9 +19,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
 
-// ✅ FIXED: was importing org.apache.kafka.common.errors.ResourceNotFoundException
-// That is a Kafka-internal class — must never be used for application-level exceptions.
-// Replaced with jakarta.persistence.EntityNotFoundException (or create your own exception class).
 @Service
 public class AccountServiceImpl implements AccountService {
 

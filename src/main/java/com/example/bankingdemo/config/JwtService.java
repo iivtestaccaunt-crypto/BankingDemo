@@ -5,6 +5,7 @@ import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
+import jakarta.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
@@ -19,6 +20,7 @@ import java.util.function.Function;
 @Service
 public class JwtService {
     private static final String TOKEN_TYPE_CLAIM = "token_type";
+    private static final String ROLE_CLAIM = "role";
     private static final String ACCESS_TOKEN_TYPE = "access";
     private static final String REFRESH_TOKEN_TYPE = "refresh";
 
@@ -31,13 +33,23 @@ public class JwtService {
     @Value("${jwt.refresh-expiration}")
     private long refreshExpiration;
 
-    // ✅ FIXED: was using raw .getBytes() — must use Base64 decode for valid HMAC key
-    private Key getSigningKey() {
+    private Key signingKey;
+
+    @PostConstruct
+    void validateJwtConfiguration() {
         if (!StringUtils.hasText(jwtSecret)) {
-            throw new IllegalStateException("JWT secret is not configured");
+            throw new IllegalStateException("JWT secret is not configured. Set env var JWT_SECRET to a Base64-encoded key.");
         }
-        byte[] keyBytes = Decoders.BASE64.decode(jwtSecret);
-        return Keys.hmacShaKeyFor(keyBytes);
+        try {
+            byte[] keyBytes = Decoders.BASE64.decode(jwtSecret);
+            this.signingKey = Keys.hmacShaKeyFor(keyBytes);
+        } catch (Exception ex) {
+            throw new IllegalStateException("JWT secret is invalid. JWT_SECRET must be a valid Base64-encoded HMAC key.", ex);
+        }
+    }
+
+    private Key getSigningKey() {
+        return signingKey;
     }
 
     public String extractUsername(String token) {
@@ -60,12 +72,14 @@ public class JwtService {
     public String generateToken(UserDetails userDetails) {
         Map<String, Object> claims = new HashMap<>();
         claims.put(TOKEN_TYPE_CLAIM, ACCESS_TOKEN_TYPE);
+        claims.put(ROLE_CLAIM, resolveRole(userDetails));
         return buildToken(claims, userDetails, jwtExpiration);
     }
 
     public String generateRefreshToken(UserDetails userDetails) {
         Map<String, Object> claims = new HashMap<>();
         claims.put(TOKEN_TYPE_CLAIM, REFRESH_TOKEN_TYPE);
+        claims.put(ROLE_CLAIM, resolveRole(userDetails));
         return buildToken(claims, userDetails, refreshExpiration);
     }
 
@@ -80,6 +94,7 @@ public class JwtService {
                 .signWith(getSigningKey(), SignatureAlgorithm.HS256)
                 .compact();
     }
+
     public boolean isTokenValid(String token, UserDetails userDetails) {
         try {
             if (userDetails == null) {
@@ -87,7 +102,12 @@ public class JwtService {
             }
             if (isTokenExpired(token)) return false;
             final String username = extractUsername(token);
-            return username.equals(userDetails.getUsername());
+            if (!username.equals(userDetails.getUsername())) {
+                return false;
+            }
+            String tokenRole = extractClaim(token, claims -> claims.get(ROLE_CLAIM, String.class));
+            String actualRole = resolveRole(userDetails);
+            return tokenRole != null && tokenRole.equals(actualRole);
         } catch (Exception e) {
             return false;
         }
@@ -115,5 +135,21 @@ public class JwtService {
 
     private Date extractExpiration(String token) {
         return extractClaim(token, Claims::getExpiration);
+    }
+
+    public String extractRole(String token) {
+        return extractClaim(token, claims -> claims.get(ROLE_CLAIM, String.class));
+    }
+
+    private String resolveRole(UserDetails userDetails) {
+        if (userDetails instanceof com.example.bankingdemo.Entity.User user) {
+            return user.getRole().name();
+        }
+        return userDetails.getAuthorities().stream()
+                .map(grantedAuthority -> grantedAuthority.getAuthority())
+                .filter(auth -> auth.startsWith("ROLE_"))
+                .map(auth -> auth.substring("ROLE_".length()))
+                .findFirst()
+                .orElse(null);
     }
 }

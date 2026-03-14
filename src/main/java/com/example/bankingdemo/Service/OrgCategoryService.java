@@ -16,5 +16,5 @@ public interface OrgCategoryService {
 
     void deleteCategory(Long id);
 
-    OrgCategory getCategoryEntityById(Long id); // For internal use
+    OrgCategory getCategoryEntityById(Long id);
 }

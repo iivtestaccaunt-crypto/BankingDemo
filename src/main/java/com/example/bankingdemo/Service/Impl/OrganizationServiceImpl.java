@@ -77,7 +77,6 @@ public class OrganizationServiceImpl implements OrganizationService {
         organization.setName(organizationDto.getName());
         organization.setParentId(organizationDto.getParentId());
 
-        // Update categories
         Set<OrgCategory> categories = new HashSet<>();
         for (var catDto : organizationDto.getCategories()) {
             OrgCategory cat = orgCategoryService.getCategoryEntityById(catDto.getId());

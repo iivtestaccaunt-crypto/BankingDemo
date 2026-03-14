@@ -23,6 +23,8 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.http.HttpStatus;
 
 @Service
 public class UserServiceImpl implements UserService {
@@ -73,6 +75,9 @@ public class UserServiceImpl implements UserService {
                 .refreshToken(refreshToken)
                 .userId(dbUser.getId())
                 .role(dbUser.getRole().name())
+                .firstName(dbUser.getFirstName())
+                .lastName(dbUser.getLastName())
+                .email(dbUser.getEmail())
                 .build();
     }
 
@@ -84,18 +89,18 @@ public class UserServiceImpl implements UserService {
         try {
             username = jwtService.extractUsername(refreshToken);
         } catch (Exception ex) {
-            return new AuthResponse("Invalid or expired refresh token");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid or expired refresh token");
         }
 
         User user = userRepository.findByEmail(username)
                 .orElseThrow(() -> new EntityNotFoundException("User not found"));
 
         if (!jwtService.isRefreshTokenValid(refreshToken, user)) {
-            return new AuthResponse("Invalid or expired refresh token");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid or expired refresh token");
         }
 
         if (!tokenService.isTokenValid(refreshToken, user)) {
-            return new AuthResponse("Invalid refresh token");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Invalid refresh token");
         }
 
         tokenService.revokeAllUserTokens(user);
@@ -109,6 +114,9 @@ public class UserServiceImpl implements UserService {
                 .refreshToken(newRefreshToken)
                 .userId(user.getId())
                 .role(user.getRole().name())
+                .firstName(user.getFirstName())
+                .lastName(user.getLastName())
+                .email(user.getEmail())
                 .build();
     }
 

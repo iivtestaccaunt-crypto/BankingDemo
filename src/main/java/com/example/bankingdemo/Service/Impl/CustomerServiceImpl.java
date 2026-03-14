@@ -31,8 +31,6 @@ public class CustomerServiceImpl implements CustomerService {
         Customers customer = customerMapper.toEntity(customerDto);
         customer = customerRepository.save(customer);
 
-        // Optional: create default account for this customer
-        // accountService.createDefaultAccount(customer.getId());
 
         return customerMapper.toDto(customer);
     }
